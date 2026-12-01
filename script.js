@@ -2,7 +2,7 @@
   const photos = Array.from({ length: TOTAL_PHOTOS }, (_, i) => {
     return {
       thumb: `./assets/collection/preview/preview-${i + 1}.webp`,
-      full:  `./assets/collection/${i + 1}.jpg`,
+      full:  `./assets/collection/${i + 1}.webp`,
       alt:   `коллекция-${i + 1}`
     };
   });
@@ -23,35 +23,61 @@
   );
 
   (function(){
-    const GAP = 8, SPEED = 0.4;
+    // Портфолио: все ряды бегут с одной скоростью.
+    const GAP = 8;      // должно совпадать с margin-right у .marquee-track img
+    const SPEED = 27;   // px/сек, одинаковая для всех рядов; направление на скорость не влияет
     const rows = [...document.querySelectorAll('.marquee')];
-    const state = rows.map(row => {
+
+    const items = rows.map(row => {
       const track = row.querySelector('.marquee-track');
       const originals = [...track.querySelectorAll('img')];
-      originals.forEach(img => track.appendChild(img.cloneNode(true)));
-      const dir = row.dataset.dir === 'right' ? 1 : -1;
-      let offset = 0, half = 0;
-      function layout(){
-        const card = (row.clientWidth - 3 * GAP) / 3;
-        track.querySelectorAll('img').forEach(i => i.style.width = card + 'px');
-        half = track.scrollWidth / 2;
-      }
-      function step(){
-        offset += dir * SPEED;
-        if (half > 0){
-          if (offset <= -half) offset += half;
-          if (offset >= 0)     offset -= half;
-        }
-        track.style.transform = `translateX(${offset}px)`;
-        requestAnimationFrame(step);
-      }
-      layout();
-      requestAnimationFrame(step);
-      return layout;
+      originals.forEach(img => track.appendChild(img.cloneNode(true))); // клонируем один раз для бесшовного цикла
+      return {
+        row,
+        track,
+        dir: row.dataset.dir === 'right' ? 1 : -1, // только направление отличается, не скорость
+        offset: 0,
+        half: 0
+      };
     });
-    function layoutAll(){ state.forEach(layout => layout()); }
+
+    function layout(item){
+      const card = (item.row.clientWidth - 3 * GAP) / 3;
+      item.track.querySelectorAll('img').forEach(i => i.style.width = card + 'px');
+      item.half = item.track.scrollWidth / 2;
+      wrap(item);
+    }
+
+    // держим смещение в диапазоне [-half, 0), чтобы не ронять контент на шве цикла
+    function wrap(item){
+      const half = item.half;
+      if (half <= 0) return;
+      while (item.offset <= -half) item.offset += half;
+      while (item.offset > 0)      item.offset -= half;
+    }
+
+    // единый общий цикл анимации на все ряды + время кадра (dt),
+    // поэтому скорость одинаковая у всех фоток и не зависит от частоты обновления экрана
+    let lastTime = null;
+    function frame(now){
+      const dt = lastTime === null ? 0 : Math.min((now - lastTime) / 1000, 0.05);
+      lastTime = now;
+      const shift = SPEED * dt;
+      items.forEach(item => {
+        item.offset += item.dir * shift;
+        wrap(item);
+        item.track.style.transform = `translateX(${item.offset}px)`;
+      });
+      requestAnimationFrame(frame);
+    }
+
+    items.forEach(layout);
+    requestAnimationFrame(frame);
+
+    function layoutAll(){ items.forEach(layout); }
     window.addEventListener('resize', layoutAll);
     window.addEventListener('load', layoutAll);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(layoutAll);
   })();
 
   document.querySelectorAll('.filling__head, .info__head').forEach(head => {
