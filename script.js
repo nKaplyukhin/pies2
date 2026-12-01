@@ -21,13 +21,15 @@
   const burger = document.getElementById('burger');
   const menu = document.getElementById('menu');
   burger.addEventListener('click', () => {
-    burger.classList.toggle('open');
-    menu.classList.toggle('open');
+    const isOpen = menu.classList.toggle('open');
+    burger.classList.toggle('open', isOpen);
+    document.body.classList.toggle('no-scroll', isOpen);
   });
   menu.querySelectorAll('a').forEach(link =>
     link.addEventListener('click', () => {
       burger.classList.remove('open');
       menu.classList.remove('open');
+      document.body.classList.remove('no-scroll');
     })
   );
 

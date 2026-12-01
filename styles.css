@@ -30,7 +30,7 @@
     transition:border-color .3s;
   }
   .site-header__container{
-    display:flex; justify-content:space-between; align-items:flex-start;
+    display:flex; justify-content:space-between; align-items:center;
     padding:22px 22px 18px;
     max-width:560px; margin:0 auto;
   }
@@ -47,13 +47,16 @@
     line-height:1.5; display:inline-block;
   }
   .brand__names strong{font-weight:700}
-  .brand__names .amp{display:block; text-align:center; font-size:13px; margin:2px 0}
+  .brand__names .brand__line{display:block}
+  .brand__names .brand__line:nth-child(2){transform:translateX(10px)}
+  .brand__names .brand__line:nth-child(3){transform:translateX(20px)}
+  .brand__names .amp{text-align:center; font-size:13px; margin:2px 0}
 
   /* ── Бургер ── */
   .burger{
     background:none; border:none; cursor:pointer;
     display:flex; flex-direction:column; gap:5px;
-    padding:6px 2px; margin-top:4px;
+    padding:6px 2px;
     z-index:101;
   }
   .burger span{
