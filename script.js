@@ -177,8 +177,10 @@
   const lightboxImg = document.getElementById('lightboxImg');
   const lightboxCounter = document.getElementById('lightboxCounter');
   const lightboxWrap = document.getElementById('lightboxWrap');
+  const lightboxLoader = document.getElementById('lightboxLoader');
   let currentIndex = 0;
   let currentList = [];
+  let lightboxLoadToken = 0; // защита от гонок при быстрой смене фото
 
   function getVisiblePhotos(){
     return [...document.querySelectorAll('.insta-page__item')].map(item => {
@@ -197,11 +199,39 @@
   function closeLightbox(){
     lightbox.classList.remove('open');
     document.body.classList.remove('no-scroll');
+    lightboxLoadToken++;         // отменяем незавершённые загрузки
+    setLightboxLoading(false);   // прячем прелоадер
   }
+
+  // показать/скрыть прелоадер
+  function setLightboxLoading(isLoading){
+    if (!lightboxLoader) return;
+    lightboxLoader.classList.toggle('visible', isLoading);
+    lightboxLoader.setAttribute('aria-hidden', String(!isLoading));
+  }
+
   function updateLightbox(){
-    lightboxImg.src = currentList[currentIndex].full;
-    lightboxImg.alt = currentList[currentIndex].alt;
+    const photo = currentList[currentIndex];
+    const token = ++lightboxLoadToken;
+
     lightboxCounter.textContent = `${currentIndex + 1} / ${currentList.length}`;
+    lightboxImg.alt = photo.alt;
+
+    setLightboxLoading(true); // прелоадер при смене и загрузке
+
+    // предзагружаем картинку, показываем после готовности — без мерцания
+    const preload = new Image();
+    preload.src = photo.full;
+    preload.onload = () => {
+      if (token !== lightboxLoadToken) return; // фото уже сменили
+      lightboxImg.src = photo.full;            // уже в кэше
+      setLightboxLoading(false);
+    };
+    preload.onerror = () => {
+      if (token !== lightboxLoadToken) return;
+      lightboxImg.src = photo.full;            // ошибка — убираем прелоадер
+      setLightboxLoading(false);
+    };
   }
   function goNext(){
     currentIndex = (currentIndex + 1) % currentList.length;

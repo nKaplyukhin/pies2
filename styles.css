@@ -172,7 +172,7 @@ body.no-scroll {
 }
 .menu a {
   font-family: "Disruptors Script", "Great Vibes", cursive;
-  font-size: clamp(24px, min(8vw, 5.5vh), 40px);
+  font-size: clamp(43.2px, min(14.4vw, 9.9vh), 72px);
   line-height: 1.15;
   color: var(--accent);
   text-decoration: none;
@@ -196,7 +196,7 @@ section[id] {
 .hero__title {
   font-family: "Disruptors Script", "Great Vibes", cursive;
   font-weight: 400;
-  font-size: 50px;
+  font-size: 90px;
   color: var(--accent);
   margin-bottom: 24px;
   line-height: 1.1;
@@ -235,7 +235,7 @@ section[id] {
 .section-title {
   font-family: "Disruptors Script", "Great Vibes", cursive;
   font-weight: 400;
-  font-size: 50px;
+  font-size: 90px;
   color: var(--accent);
   text-align: center;
   line-height: 1.1;
@@ -629,7 +629,7 @@ section[id] {
 .degu__main img {
   width: 100%;
   display: block;
-  object-fit: contain;
+  aspect-ratio: 1/1;
   transition: opacity 0.35s ease;
 }
 .degu__thumbs {
@@ -655,7 +655,6 @@ section[id] {
   width: 100%;
   display: block;
   aspect-ratio: 1/1;
-  object-fit: cover;
 }
 .degu__thumb:hover {
   opacity: 1;
@@ -983,6 +982,41 @@ section[id] {
   -webkit-user-drag: none;
 }
 
+/* Прелоадер при открытии и смене фото */
+.lightbox__loader {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(252, 249, 242, 0.9);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition:
+    opacity 0.2s ease,
+    visibility 0.2s ease;
+}
+.lightbox__loader.visible {
+  opacity: 1;
+  visibility: visible;
+}
+.lightbox__loader-spinner {
+  width: 48px;
+  height: 48px;
+  border: 3px solid rgba(106, 76, 66, 0.25);
+  border-top-color: var(--accent);
+  border-radius: 50%;
+  animation: lightbox-spin 0.8s linear infinite;
+}
+@keyframes lightbox-spin {
+  to { transform: rotate(360deg); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .lightbox__loader-spinner { animation-duration: 1.4s; }
+}
+
 .lightbox__counter {
   position: absolute;
   top: 26px;
@@ -1044,7 +1078,7 @@ section[id] {
   }
   .section-title {
     margin-bottom: 26px;
-    font-size: 42px;
+    font-size: 75.6px;
   }
   .why__grid {
     grid-template-columns: repeat(2, 1fr);
