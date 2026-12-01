@@ -1,22 +1,11 @@
-  const photoFiles = [
-    '1.JPG',  '2.JPG',  '3.JPG',  '4.JPG',  '5.JPG',
-    '6.JPG',  '7.JPG',  '8.JPG',  '9.JPG',  '10.JPG',
-    '11.JPG', '12.JPG', '13.JPG', '14.JPG', '15.JPG',
-    '16.JPG', '17.JPG', '18.JPG', '19.JPG', '20.JPG',
-    '21.JPG', '22.JPG', '23.JPG', '24.JPG', '25.JPG',
-    '26.JPG', '27.JPG', '28.jpg', '29.JPG', '30.JPG',
-    '31.JPG', '32.jpg', '33.JPG', '34.JPG', '35.JPG',
-    '36.jpg', '37.jpg', '38.JPG', '39.jpg', '40.JPG',
-    '41.JPG', '42.JPG', '43.JPG', '44.JPG', '45.JPG',
-    '46.JPG', '47.JPG', '48.JPG', '49.JPG', '50.JPG',
-    '51.jpg', '52.JPG', '53.JPG'
-  ];
-  const photos = photoFiles.map((file, i) => ({
-    thumb: `./assets/collection/${file}`,
-    full:  `./assets/collection/${file}`,
-    alt:   `Работа из коллекции кондитерской студии — фото ${i + 1}`
-  }));
-  const TOTAL_PHOTOS = photos.length;
+  const TOTAL_PHOTOS = 54;
+  const photos = Array.from({ length: TOTAL_PHOTOS }, (_, i) => {
+    return {
+      thumb: `./assets/collection/preview/preview-${i + 1}.webp`,
+      full:  `./assets/collection/${i + 1}.jpg`,
+      alt:   `коллекция-${i + 1}`
+    };
+  });
 
   const burger = document.getElementById('burger');
   const menu = document.getElementById('menu');
@@ -63,8 +52,8 @@
     function layoutAll(){ state.forEach(s => s.layout()); }
     window.addEventListener('resize', layoutAll);
     window.addEventListener('load', layoutAll);
-    document.getElementById('arrowLeft').addEventListener('click', () => state.forEach(s => s.nudge(-1)));
-    document.getElementById('arrowRight').addEventListener('click', () => state.forEach(s => s.nudge(1)));
+    // document.getElementById('arrowLeft').addEventListener('click', () => state.forEach(s => s.nudge(-1)));
+    // document.getElementById('arrowRight').addEventListener('click', () => state.forEach(s => s.nudge(1)));
   })();
 
   document.querySelectorAll('.filling__head, .info__head').forEach(head => {
