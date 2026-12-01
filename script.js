@@ -9,17 +9,17 @@
 
   const burger = document.getElementById('burger');
   const menu = document.getElementById('menu');
-  burger.addEventListener('click', () => {
-    const isOpen = menu.classList.toggle('open');
+  function setMenuOpen(isOpen){
+    menu.classList.toggle('open', isOpen);
     burger.classList.toggle('open', isOpen);
+    burger.setAttribute('aria-expanded', String(isOpen));
+    burger.setAttribute('aria-label', isOpen ? 'Закрыть меню' : 'Открыть меню');
     document.body.classList.toggle('no-scroll', isOpen);
-  });
+    if (isOpen) menu.scrollTop = 0;
+  }
+  burger.addEventListener('click', () => setMenuOpen(!menu.classList.contains('open')));
   menu.querySelectorAll('a').forEach(link =>
-    link.addEventListener('click', () => {
-      burger.classList.remove('open');
-      menu.classList.remove('open');
-      document.body.classList.remove('no-scroll');
-    })
+    link.addEventListener('click', () => setMenuOpen(false))
   );
 
   (function(){
@@ -30,9 +30,9 @@
       const originals = [...track.querySelectorAll('img')];
       originals.forEach(img => track.appendChild(img.cloneNode(true)));
       const dir = row.dataset.dir === 'right' ? 1 : -1;
-      let offset = 0, half = 0, card = 0;
+      let offset = 0, half = 0;
       function layout(){
-        card = (row.clientWidth - 3 * GAP) / 3;
+        const card = (row.clientWidth - 3 * GAP) / 3;
         track.querySelectorAll('img').forEach(i => i.style.width = card + 'px');
         half = track.scrollWidth / 2;
       }
@@ -47,13 +47,11 @@
       }
       layout();
       requestAnimationFrame(step);
-      return { layout, nudge: (d) => { offset += d * (card + GAP); } };
+      return layout;
     });
-    function layoutAll(){ state.forEach(s => s.layout()); }
+    function layoutAll(){ state.forEach(layout => layout()); }
     window.addEventListener('resize', layoutAll);
     window.addEventListener('load', layoutAll);
-    // document.getElementById('arrowLeft').addEventListener('click', () => state.forEach(s => s.nudge(-1)));
-    // document.getElementById('arrowRight').addEventListener('click', () => state.forEach(s => s.nudge(1)));
   })();
 
   document.querySelectorAll('.filling__head, .info__head').forEach(head => {
@@ -92,6 +90,15 @@
 
   (function(){
     const header = document.getElementById('siteHeader');
+    function syncHeaderHeight(){
+      document.documentElement.style.setProperty(
+        '--header-h', Math.ceil(header.getBoundingClientRect().height) + 'px'
+      );
+    }
+    syncHeaderHeight();
+    window.addEventListener('resize', syncHeaderHeight);
+    window.addEventListener('load', syncHeaderHeight);
+    if (document.fonts) document.fonts.ready.then(syncHeaderHeight);
     window.addEventListener('scroll', () => {
       header.classList.toggle('scrolled', window.scrollY > 10);
     });
@@ -212,5 +219,7 @@
       if (e.key === 'ArrowLeft') goPrev();
     } else if (document.getElementById('instaPage').classList.contains('open')){
       if (e.key === 'Escape') document.getElementById('closeInsta').click();
+    } else if (menu.classList.contains('open')){
+      if (e.key === 'Escape') setMenuOpen(false);
     }
   });
