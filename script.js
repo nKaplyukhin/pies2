@@ -7,6 +7,16 @@
     };
   });
 
+  // Фото начинок для раздела «Дегустация» (кнопка «Фото начинок»)
+  const TOTAL_FILLING_PHOTOS = 13;
+  const fillingPhotos = Array.from({ length: TOTAL_FILLING_PHOTOS }, (_, i) => {
+    return {
+      thumb: `./assets/degu/collection/preview/pre-fillings-${i + 1}.webp`,
+      full:  `./assets/degu/collection/fillings-${i + 1}.webp`,
+      alt:   `начинка-${i + 1}`
+    };
+  });
+
   const burger = document.getElementById('burger');
   const menu = document.getElementById('menu');
   function setMenuOpen(isOpen){
@@ -130,48 +140,68 @@
     });
   })();
 
-  (function(){
-    const instaPage = document.getElementById('instaPage');
-    const instaGrid = document.getElementById('instaGrid');
-    const openBtn = document.getElementById('openCollection');
-    const closeBtn = document.getElementById('closeInsta');
-    const moreBtn = document.getElementById('instaMore');
+  // Галереи-оверлеи (коллекция работ и фото начинок): одинаковое поведение, разные наборы фото
+  const galleries = [];
+
+  function createGallery({ page, grid, openBtn, closeBtn, moreBtn, photos: list }){
     const BATCH = 9;
-    let shown = 0;
+    const gallery = { page, photos: list, shown: 0 };
 
     function renderBatch(){
-      const end = Math.min(shown + BATCH, TOTAL_PHOTOS);
-      for (let i = shown; i < end; i++){
+      const end = Math.min(gallery.shown + BATCH, list.length);
+      for (let i = gallery.shown; i < end; i++){
         const item = document.createElement('div');
         item.className = 'insta-page__item';
         item.dataset.index = i;
         const img = document.createElement('img');
-        img.src = photos[i].thumb;
-        img.alt = photos[i].alt;
+        img.src = list[i].thumb;
+        img.alt = list[i].alt;
         img.loading = 'lazy';
         item.appendChild(img);
-        instaGrid.appendChild(item);
-        item.addEventListener('click', () => openLightbox(i));
+        grid.appendChild(item);
+        item.addEventListener('click', () => openLightbox(list.slice(0, gallery.shown), i));
       }
-      shown = end;
-      if (shown >= TOTAL_PHOTOS) moreBtn.classList.add('hidden');
+      gallery.shown = end;
+      moreBtn.classList.toggle('hidden', gallery.shown >= list.length);
     }
 
-    function openPage(){
-      instaPage.classList.add('open');
+    gallery.open = function(){
+      page.classList.add('open');
       document.body.classList.add('no-scroll');
-      if (shown === 0) renderBatch();
-      instaPage.scrollTop = 0;
-    }
-    function closePage(){
-      instaPage.classList.remove('open');
+      if (gallery.shown === 0) renderBatch();
+      page.scrollTop = 0;
+    };
+    gallery.close = function(){
+      page.classList.remove('open');
       document.body.classList.remove('no-scroll');
-    }
+    };
+    gallery.isOpen = () => page.classList.contains('open');
 
-    openBtn.addEventListener('click', openPage);
-    closeBtn.addEventListener('click', closePage);
+    openBtn.addEventListener('click', gallery.open);
+    closeBtn.addEventListener('click', gallery.close);
     moreBtn.addEventListener('click', renderBatch);
-  })();
+
+    galleries.push(gallery);
+    return gallery;
+  }
+
+  createGallery({
+    page: document.getElementById('instaPage'),
+    grid: document.getElementById('instaGrid'),
+    openBtn: document.getElementById('openCollection'),
+    closeBtn: document.getElementById('closeInsta'),
+    moreBtn: document.getElementById('instaMore'),
+    photos
+  });
+
+  createGallery({
+    page: document.getElementById('fillingsPage'),
+    grid: document.getElementById('fillingsGrid'),
+    openBtn: document.getElementById('openFillings'),
+    closeBtn: document.getElementById('closeFillings'),
+    moreBtn: document.getElementById('fillingsMore'),
+    photos: fillingPhotos
+  });
 
   const lightbox = document.getElementById('lightbox');
   const lightboxImg = document.getElementById('lightboxImg');
@@ -182,15 +212,8 @@
   let currentList = [];
   let lightboxLoadToken = 0; // защита от гонок при быстрой смене фото
 
-  function getVisiblePhotos(){
-    return [...document.querySelectorAll('.insta-page__item')].map(item => {
-      const idx = parseInt(item.dataset.index, 10);
-      return photos[idx];
-    });
-  }
-
-  function openLightbox(index){
-    currentList = getVisiblePhotos();
+  function openLightbox(list, index){
+    currentList = list;
     currentIndex = index;
     updateLightbox();
     lightbox.classList.add('open');
@@ -273,9 +296,12 @@
       if (e.key === 'Escape') closeLightbox();
       if (e.key === 'ArrowRight') goNext();
       if (e.key === 'ArrowLeft') goPrev();
-    } else if (document.getElementById('instaPage').classList.contains('open')){
-      if (e.key === 'Escape') document.getElementById('closeInsta').click();
-    } else if (menu.classList.contains('open')){
-      if (e.key === 'Escape') setMenuOpen(false);
+    } else {
+      const openGallery = galleries.find(gallery => gallery.isOpen());
+      if (openGallery){
+        if (e.key === 'Escape') openGallery.close();
+      } else if (menu.classList.contains('open')){
+        if (e.key === 'Escape') setMenuOpen(false);
+      }
     }
   });
