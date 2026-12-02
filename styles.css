@@ -363,6 +363,7 @@ section[id] {
   display: block;
   aspect-ratio: 3/4;
   object-fit: cover;
+  object-position: bottom;
 }
 
 .portfolio {

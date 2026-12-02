@@ -1,4 +1,4 @@
-  const TOTAL_PHOTOS = 54;
+  const TOTAL_PHOTOS = 61;
   const photos = Array.from({ length: TOTAL_PHOTOS }, (_, i) => {
     return {
       thumb: `./assets/collection/preview/preview-${i + 1}.webp`,

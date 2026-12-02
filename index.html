@@ -1,454 +1,1078 @@
 <!DOCTYPE html>
 <html lang="ru">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Кондитерская студия Юлии и Полины</title>
-
-
-<link rel="stylesheet" href="styles.css">
-</head>
-<body>
-
-  <header class="site-header" id="siteHeader">
-    <div class="site-header__container">
-      <div class="brand">
-        <p class="brand__label"><strong>кондитерская</strong> студия</p>
-        <p class="brand__names">
-          <span class="brand__line">Юлии <strong>«Ура, Торт!»</strong></span>
-          <span class="brand__line amp">&</span>
-          <span class="brand__line">Полины <strong>«Cake.love.dav»</strong></span>
-        </p>
-      </div>
-      <button class="burger" id="burger" aria-label="Открыть меню" aria-controls="menu" aria-expanded="false">
-        <span></span><span></span><span></span>
-      </button>
-    </div>
-  </header>
-
-  <nav class="menu" id="menu">
-    <div class="menu__inner">
-      <a href="#hero">Свадебные торты</a>
-      <a href="#why">Почему мы</a>
-      <a href="#services">Услуги</a>
-      <a href="#portfolio">Портфолио</a>
-      <a href="#fillings">Начинки</a>
-      <a href="#degu">Дегустация</a>
-      <a href="#info">Информация</a>
-      <a href="#contacts">Контакты</a>
-    </div>
-  </nav>
-
-  <main>
-    <section class="hero" id="hero">
-      <h1 class="hero__title">Свадебные торты</h1>
-      <figure class="hero__image">
-        <img src="./assets/hero.webp" alt="Четырёхъярусный свадебный торт">
-      </figure>
-      <a class="btn" href="#portfolio">Портфолио</a>
-    </section>
-
-    <section class="why" id="why">
-      <h2 class="section-title">Почему мы?</h2>
-      <div class="why__grid">
-        <div class="why__item">
-          <div class="why__icon-wrap">
-            <svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
-              <path class="base" d="M32 58 C32 46 32 34 32 24"/>
-              <path class="gold" d="M32 24 L27 12"/>
-              <path class="gold" d="M32 24 L32 10"/>
-              <path class="gold" d="M32 24 L37 12"/>
-              <path class="gold" d="M32 28 C29 27 25 24 24 20 C28 20 31 23 32 26 Z"/>
-              <path class="gold" d="M32 35 C29 34 25 31 24 27 C28 27 31 30 32 33 Z"/>
-              <path class="gold" d="M32 42 C29 41 25 38 24 34 C28 34 31 37 32 40 Z"/>
-              <path class="gold" d="M32 49 C29 48 25 45 24 41 C28 41 31 44 32 47 Z"/>
-              <path class="gold" d="M32 28 C35 27 39 24 40 20 C36 20 33 23 32 26 Z"/>
-              <path class="gold" d="M32 35 C35 34 39 31 40 27 C36 27 33 30 32 33 Z"/>
-              <path class="gold" d="M32 42 C35 41 39 38 40 34 C36 34 33 37 32 40 Z"/>
-              <path class="gold" d="M32 49 C35 48 39 45 40 41 C36 41 33 44 32 47 Z"/>
-              <path class="base" d="M32 52 C26 52 22 48 21 44 C26 45 30 48 32 51"/>
-              <path class="base" d="M32 52 C38 52 42 48 43 44 C38 45 34 48 32 51"/>
-            </svg>
-          </div>
-          <h3 class="why__item-title">Натуральный состав</h3>
-          <p class="why__item-text">Только качественные продукты без заменителей и консервантов</p>
+  <head>
+    <meta charset="UTF-8">
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0"
+    >
+    <title>Кондитерская студия Юлии и Полины</title>
+    <link
+      rel="stylesheet"
+      href="styles.css"
+    >
+  </head>
+  <body>
+    <header
+      class="site-header"
+      id="siteHeader"
+    >
+      <div class="site-header__container">
+        <div class="brand">
+          <p class="brand__label">
+            <strong>кондитерская</strong>
+            студия
+          </p>
+          <p class="brand__names">
+            <span class="brand__line">
+              Юлии
+              <strong>«Ура, Торт!»</strong>
+            </span>
+            <span class="brand__line amp">&</span>
+            <span class="brand__line">
+              Полины
+              <strong>«Cake.love.dav»</strong>
+            </span>
+          </p>
         </div>
-        <div class="why__item">
-          <div class="why__icon-wrap">
-            <svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
-              <path class="base" d="M32 54 C32 54 12 40 12 25 C12 18 17 14 23 14 C27 14 30 17 32 20 C34 17 37 14 41 14 C47 14 52 18 52 25 C52 40 32 54 32 54 Z"/>
-              <circle class="gold" cx="25" cy="27" r="3.2"/>
-              <path class="gold" d="M20 38 C20 33 22 31 25 31 C28 31 30 33 30 38"/>
-              <circle class="gold" cx="39" cy="27" r="3.2"/>
-              <path class="gold" d="M34 38 C34 33 36 31 39 31 C42 31 44 33 44 38"/>
-              <circle class="gold-fill" cx="32" cy="35" r="2.4"/>
-              <path class="gold" d="M29 43 C29 40 30 38.5 32 38.5 C34 38.5 35 40 35 43"/>
-            </svg>
-          </div>
-          <h3 class="why__item-title">Нам доверяют</h3>
-          <p class="why__item-text">К нам возвращаются и рекомендуют друзьям</p>
-        </div>
-        <div class="why__item">
-          <div class="why__icon-wrap">
-            <svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
-              <rect class="base" x="14" y="28" width="36" height="26" rx="1.5"/>
-              <rect class="base" x="11" y="20" width="42" height="9" rx="1.5"/>
-              <path class="gold" d="M32 20 L32 54"/>
-              <path class="gold" d="M32 20 C27 20 21 17 22 13 C23 9 29 11 32 17"/>
-              <path class="gold" d="M32 20 C37 20 43 17 42 13 C41 9 35 11 32 17"/>
-              <circle class="gold-fill" cx="32" cy="19" r="2"/>
-              <path class="base" d="M18 34 L24 34" opacity=".5"/>
-            </svg>
-          </div>
-          <h3 class="why__item-title">Доставка от кондитера</h3>
-          <p class="why__item-text">Лично гарантируем сохранность каждого торта</p>
-        </div>
-        <div class="why__item">
-          <div class="why__icon-wrap">
-            <svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
-              <path class="base" d="M14 52 L14 26 L50 26 L50 52 Z"/>
-              <path class="gold" d="M14 33 L50 33"/>
-              <path class="base" d="M14 40 L50 40"/>
-              <path class="gold" d="M14 46.5 L50 46.5"/>
-              <path class="base" d="M14 26 C17 22 21 29 24 25 C27 21 31 29 34 25 C37 21 41 29 44 25 C46 22 49 28 50 26"/>
-              <circle class="gold-fill" cx="32" cy="15" r="4.5"/>
-              <path class="base" d="M32 10.5 C32 8 34 6.5 36.5 6.5"/>
-              <circle class="gold-fill" cx="20" cy="37" r="1"/>
-              <circle class="gold-fill" cx="26" cy="43" r="1"/>
-              <circle class="gold-fill" cx="40" cy="37" r="1"/>
-              <circle class="gold-fill" cx="44" cy="43" r="1"/>
-            </svg>
-          </div>
-          <h3 class="why__item-title">Сложные начинки</h3>
-          <p class="why__item-text">Большой каталог авторских вкусов с богатыми текстурами</p>
-        </div>
-        <div class="why__item">
-          <div class="why__icon-wrap">
-            <svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
-              <path class="base" d="M22 6 L31 6 L31 34 L26.5 29 L22 34 Z"/>
-              <path class="base" d="M33 6 L42 6 L42 34 L37.5 29 L33 34 Z"/>
-              <circle class="gold" cx="32" cy="42" r="14"/>
-              <circle class="gold" cx="32" cy="42" r="10.5"/>
-              <text x="32" y="47.5" text-anchor="middle" font-family="Cormorant Garamond, Georgia, serif" font-size="15" font-weight="600" fill="#c9a876">6</text>
-              <path class="base" d="M24 36 L26 38" opacity=".6"/>
-            </svg>
-          </div>
-          <h3 class="why__item-title">6 лет опыта</h3>
-          <p class="why__item-text">Сотрудничаем с ведущими организаторами города</p>
-        </div>
-        <div class="why__item">
-          <div class="why__icon-wrap">
-            <svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
-              <path class="base" d="M14 56 L50 56"/>
-              <path class="base" d="M18 52 L46 52 L44 56 L20 56 Z"/>
-              <rect class="base" x="16" y="40" width="32" height="12" rx="1"/>
-              <path class="gold" d="M16 44 C20 42 24 46 28 44 C32 42 36 46 40 44 C44 42 48 46 48 44"/>
-              <rect class="base" x="21" y="30" width="22" height="10" rx="1"/>
-              <path class="gold" d="M21 34 C24 32 27 36 30 34 C33 32 36 36 39 34 C42 32 43 36 43 34"/>
-              <rect class="base" x="26" y="22" width="12" height="8" rx="1"/>
-              <path class="gold" d="M26 25 C28 23 30 27 32 25 C34 23 36 27 38 25"/>
-              <circle class="gold-fill" cx="32" cy="18" r="2"/>
-              <path class="gold" d="M32 16 C30 14 28 15 29 17"/>
-              <path class="gold" d="M32 16 C34 14 36 15 35 17"/>
-              <path class="gold" d="M32 16 C32 13 34 13 34 15"/>
-              <path class="gold" d="M32 16 C32 13 30 13 30 15"/>
-              <circle class="gold-fill" cx="20" cy="46" r="1"/>
-              <circle class="gold-fill" cx="44" cy="46" r="1"/>
-              <circle class="gold-fill" cx="24" cy="35" r="1"/>
-              <circle class="gold-fill" cx="40" cy="35" r="1"/>
-            </svg>
-          </div>
-          <h3 class="why__item-title">Свадебные торты</h3>
-          <p class="why__item-text">Создаем десерты для самого важного дня вашей жизни</p>
-        </div>
-      </div>
-    </section>
-
-    <section class="services" id="services">
-      <h2 class="section-title">Услуги</h2>
-      <article class="services__item">
-        <p class="services__num">//01</p>
-        <h3>Свадебный торт</h3>
-        <p>Создаем торты с учётом концепции Вашего торжества и современных трендов: с определённым вкусом, сложных форм (многоярусные, итальянские, длинные и в виде сердца) и индивидуальным декором.</p>
-      </article>
-      <article class="services__item">
-        <p class="services__num">//02</p>
-        <h3>Десертная welcome-зона</h3>
-        <p>Мы предлагаем оформление приветственной зоны небольшими порционными десертами в тематике вашего торжества.</p>
-      </article>
-      <article class="services__item">
-        <p class="services__num">//03</p>
-        <h3>Дополнительные услуги</h3>
-        <p>•дегустационные наборы начинок для пар и организаторов</p>
-        <p>•доставка в сопровождении кондитеров.</p>
-      </article>
-      <figure class="services__image">
-        <img src="./assets/services.webp" alt="Юлия и Полина с многоярусным свадебным тортом в кондитерской">
-      </figure>
-    </section>
-
-    <section class="portfolio" id="portfolio">
-      <h2 class="section-title">Портфолио</h2>
-      <div class="marquee" data-dir="left">
-        <div class="marquee-track">
-          <img src="./assets/portfolio/portfolio-1.webp" alt="Торт из портфолио, работа 1">
-          <img src="./assets/portfolio/portfolio-2.webp" alt="Торт из портфолио, работа 2">
-          <img src="./assets/portfolio/portfolio-3.webp" alt="Торт из портфолио, работа 3">
-          <img src="./assets/portfolio/portfolio-4.webp" alt="Торт из портфолио, работа 4">
-          <img src="./assets/portfolio/portfolio-5.webp" alt="Торт из портфолио, работа 5">
-        </div>
-      </div>
-      <div class="marquee" data-dir="right">
-        <div class="marquee-track">
-          <img src="./assets/portfolio/portfolio-6.webp" alt="Торт из портфолио, работа 6">
-          <img src="./assets/portfolio/portfolio-7.webp" alt="Торт из портфолио, работа 7">
-          <img src="./assets/portfolio/portfolio-8.webp" alt="Торт из портфолио, работа 8">
-          <img src="./assets/portfolio/portfolio-9.webp" alt="Торт из портфолио, работа 9">
-          <img src="./assets/portfolio/portfolio-10.webp" alt="Торт из портфолио, работа 10">
-        </div>
-      </div>
-      <div class="marquee" data-dir="left">
-        <div class="marquee-track">
-          <img src="./assets/portfolio/portfolio-11.webp" alt="Торт из портфолио, работа 11">
-          <img src="./assets/portfolio/portfolio-12.webp" alt="Торт из портфолио, работа 12">
-          <img src="./assets/portfolio/portfolio-13.webp" alt="Торт из портфолио, работа 13">
-          <img src="./assets/portfolio/portfolio-14.webp" alt="Торт из портфолио, работа 14">
-          <img src="./assets/portfolio/portfolio-15.webp" alt="Торт из портфолио, работа 15">
-        </div>
-      </div>
-      <div class="portfolio__btn">
-        <button class="btn" id="openCollection" type="button">Коллекция работ</button>
-      </div>
-    </section>
-
-    <section class="fillings" id="fillings">
-      <h2 class="section-title">Начинки</h2>
-      <div class="filling">
-        <button class="filling__head" aria-expanded="false">
-          <span class="filling__top"><span class="filling__num">01</span><span class="filling__icon">+</span></span>
-          <span class="filling__name">Ванильные начинки</span>
+        <button
+          class="burger"
+          id="burger"
+          aria-label="Открыть меню"
+          aria-controls="menu"
+          aria-expanded="false"
+        >
+          <span></span>
+          <span></span>
+          <span></span>
         </button>
-        <div class="filling__body">
-          <ul>
-            <li><strong>Бесконечная клубника</strong><p>ванильный бисквит со сливочной пропиткой, клубничный конфитюр, мусс на клубничном пюре с добавлением бельгийских шариков криспи клубничная намелака на белом шоколаде и сливках.</p></li>
-            <li><strong>Груша-кедровый орех</strong><p>воздушный ванильный бисквит, сливочный крем, томленная груша с ванилью и тонкой ноткой пряностей, сливочная карамель, кедровый орех.</p></li>
-            <li><strong>Тропики</strong><p>ванильный бисквит, тропический конфитюр с маракуйей, апельсином и манго, ганаш маракуйя и кокосовый, сливочный крем.</p></li>
-            <li><strong>Ванильный капучино</strong><p>ванильный бисквит с пропиткой кофе, воздушная взбитая карамель, хрустящие бельгийские шарики криспи, кофейно-шоколадный мусс и сливочный крем.</p></li>
-          </ul>
-        </div>
       </div>
-      <div class="filling">
-        <button class="filling__head" aria-expanded="false">
-          <span class="filling__top"><span class="filling__num">02</span><span class="filling__icon">+</span></span>
-          <span class="filling__name">Шоколадные начинки</span>
-        </button>
-        <div class="filling__body">
-          <ul>
-            <li><strong>Вишня-шоколад</strong><p>насыщенный шоколадный бисквит, сливочный крем, прослойка крема на темном и молочном шоколаде, кусочки цельной вишни.</p></li>
-            <li><strong>Кофе-бейлис</strong><p>шоколадный бисквит брауни, кремю на ликере Бейлис, шоколадный ганаш с добавлением кофе, хрустящий слой с вафельной крошкой и фундуком.</p></li>
-            <li><strong>Шоколад-банан-карамель</strong><p>шоколадный бисквит, сливочный крем, бананы в сливочной карамели, ганаш на молочном шоколаде с бельгийскими шариками криспи.</p></li>
-            <li><strong>Сникерс</strong><p>шоколадный бисквит, мусс на темном и молочном шоколаде сливочный крем с арахисовой пастой, мягкая карамель с дробленным жаренным арахисом.</p></li>
-          </ul>
-        </div>
+    </header>
+    <nav
+      class="menu"
+      id="menu"
+    >
+      <div class="menu__inner">
+        <a href="#hero">Свадебные торты</a>
+        <a href="#why">Почему мы</a>
+        <a href="#services">Услуги</a>
+        <a href="#portfolio">Портфолио</a>
+        <a href="#fillings">Начинки</a>
+        <a href="#degu">Дегустация</a>
+        <a href="#info">Информация</a>
+        <a href="#contacts">Контакты</a>
       </div>
-      <div class="filling">
-        <button class="filling__head" aria-expanded="false">
-          <span class="filling__top"><span class="filling__num">03</span><span class="filling__icon">+</span></span>
-          <span class="filling__name">Другие начинки</span>
-        </button>
-        <div class="filling__body">
-          <ul>
-            <li><strong>Фисташка-малина</strong><p>фисташковый бисквит с добавлением натуральной пасты, фисташковый крем, малиновый мусс, малиновый конфитюр.</p></li>
-            <li><strong>Манго-малина</strong><p>воздушный манговый бисквит, малиновый мусс, сливочный крем, ганаш на белом шоколаде и пюре манго, малиновый конфитюр.</p></li>
-            <li><strong>Медовый</strong><p>карамельные коржи на меду, воздушный сливочно-сметанный крем, ягоды на выбор (брусника, малина, вишня) или без ягод.</p></li>
-            <li><strong>Морковный</strong><p>сочный морковный бисквит с грецким орехом, сливочный крем, начинка на выбор: мягкая сливочная карамель/апельсиновый курд, ванильная груша.</p></li>
-            <li><strong>Ягодный лимонад</strong><p>маковый бисквит с апельсиновой цедрой ягодный соус (вишня/малина/клубника), апельсиновый курд.</p></li>
-          </ul>
-        </div>
-      </div>
-    </section>
-
-    <section class="degu" id="degu">
-      <h2 class="section-title">Дегустация</h2>
-      <p class="degu__intro">Чтобы вы могли быть уверенными во вкусе вашего будущего торта мы предоставляем дегустацию.</p>
-      <h3 class="degu__subtitle">Формат:</h3>
-      <p class="degu__text">Мы собираем порционные стаканчики, которые полноценно повторяют представленные начинки.</p>
-      <h3 class="degu__subtitle">Как заказать:</h3>
-      <ul class="degu__list">
-        <li>Выберите любое количество из списка наших начинок.</li>
-        <li>Стоимость одного вкуса — 400 руб., вес порции 200–220 гр.</li>
-        <li>Свяжитесь с нами, чтобы подобрать дату дегустации.</li>
-      </ul>
-      <div class="degu__gallery">
-        <figure class="degu__main">
-          <img id="deguMain" src="./assets/degu/degu-1.webp" alt="degu-main">
+    </nav>
+    <main>
+      <section
+        class="hero"
+        id="hero"
+      >
+        <h1 class="hero__title">Свадебные торты</h1>
+        <figure class="hero__image">
+          <img
+            src="./assets/hero.webp"
+            alt="Четырёхъярусный свадебный торт"
+          >
         </figure>
-        <div class="degu__thumbs">
-          <div class="degu__thumb active" data-src="./assets/degu/degu-1.webp">
-            <img src="./assets/degu/degu-1.webp" alt="gegu-1">
+        <a
+          class="btn"
+          href="#portfolio"
+        >Портфолио</a>
+      </section>
+      <section
+        class="why"
+        id="why"
+      >
+        <h2 class="section-title">Почему мы?</h2>
+        <div class="why__grid">
+          <div class="why__item">
+            <div class="why__icon-wrap">
+              <svg
+                viewBox="0 0 64 64"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <path
+                  class="base"
+                  d="M32 58 C32 46 32 34 32 24"
+                />
+                <path
+                  class="gold"
+                  d="M32 24 L27 12"
+                />
+                <path
+                  class="gold"
+                  d="M32 24 L32 10"
+                />
+                <path
+                  class="gold"
+                  d="M32 24 L37 12"
+                />
+                <path
+                  class="gold"
+                  d="M32 28 C29 27 25 24 24 20 C28 20 31 23 32 26 Z"
+                />
+                <path
+                  class="gold"
+                  d="M32 35 C29 34 25 31 24 27 C28 27 31 30 32 33 Z"
+                />
+                <path
+                  class="gold"
+                  d="M32 42 C29 41 25 38 24 34 C28 34 31 37 32 40 Z"
+                />
+                <path
+                  class="gold"
+                  d="M32 49 C29 48 25 45 24 41 C28 41 31 44 32 47 Z"
+                />
+                <path
+                  class="gold"
+                  d="M32 28 C35 27 39 24 40 20 C36 20 33 23 32 26 Z"
+                />
+                <path
+                  class="gold"
+                  d="M32 35 C35 34 39 31 40 27 C36 27 33 30 32 33 Z"
+                />
+                <path
+                  class="gold"
+                  d="M32 42 C35 41 39 38 40 34 C36 34 33 37 32 40 Z"
+                />
+                <path
+                  class="gold"
+                  d="M32 49 C35 48 39 45 40 41 C36 41 33 44 32 47 Z"
+                />
+                <path
+                  class="base"
+                  d="M32 52 C26 52 22 48 21 44 C26 45 30 48 32 51"
+                />
+                <path
+                  class="base"
+                  d="M32 52 C38 52 42 48 43 44 C38 45 34 48 32 51"
+                />
+              </svg>
+            </div>
+            <h3 class="why__item-title">Натуральный состав</h3>
+            <p class="why__item-text">Только качественные продукты без заменителей и консервантов</p>
           </div>
-          <div class="degu__thumb" data-src="./assets/degu/degu-2.webp" >
-            <img src="./assets/degu/degu-2.webp" alt="degu-2">
+          <div class="why__item">
+            <div class="why__icon-wrap">
+              <svg
+                viewBox="0 0 64 64"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <path
+                  class="base"
+                  d="M32 54 C32 54 12 40 12 25 C12 18 17 14 23 14 C27 14 30 17 32 20 C34 17 37 14 41 14 C47 14 52 18 52 25 C52 40 32 54 32 54 Z"
+                />
+                <circle
+                  class="gold"
+                  cx="25"
+                  cy="27"
+                  r="3.2"
+                />
+                <path
+                  class="gold"
+                  d="M20 38 C20 33 22 31 25 31 C28 31 30 33 30 38"
+                />
+                <circle
+                  class="gold"
+                  cx="39"
+                  cy="27"
+                  r="3.2"
+                />
+                <path
+                  class="gold"
+                  d="M34 38 C34 33 36 31 39 31 C42 31 44 33 44 38"
+                />
+                <circle
+                  class="gold-fill"
+                  cx="32"
+                  cy="35"
+                  r="2.4"
+                />
+                <path
+                  class="gold"
+                  d="M29 43 C29 40 30 38.5 32 38.5 C34 38.5 35 40 35 43"
+                />
+              </svg>
+            </div>
+            <h3 class="why__item-title">Нам доверяют</h3>
+            <p class="why__item-text">К нам возвращаются и рекомендуют друзьям</p>
           </div>
-          <div class="degu__thumb" data-src="./assets/degu/degu-3.webp">
-            <img src="./assets/degu/degu-3.webp" alt="degu-3">
+          <div class="why__item">
+            <div class="why__icon-wrap">
+              <svg
+                viewBox="0 0 64 64"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <rect
+                  class="base"
+                  x="14"
+                  y="28"
+                  width="36"
+                  height="26"
+                  rx="1.5"
+                />
+                <rect
+                  class="base"
+                  x="11"
+                  y="20"
+                  width="42"
+                  height="9"
+                  rx="1.5"
+                />
+                <path
+                  class="gold"
+                  d="M32 20 L32 54"
+                />
+                <path
+                  class="gold"
+                  d="M32 20 C27 20 21 17 22 13 C23 9 29 11 32 17"
+                />
+                <path
+                  class="gold"
+                  d="M32 20 C37 20 43 17 42 13 C41 9 35 11 32 17"
+                />
+                <circle
+                  class="gold-fill"
+                  cx="32"
+                  cy="19"
+                  r="2"
+                />
+                <path
+                  class="base"
+                  d="M18 34 L24 34"
+                  opacity=".5"
+                />
+              </svg>
+            </div>
+            <h3 class="why__item-title">Доставка от кондитера</h3>
+            <p class="why__item-text">Лично гарантируем сохранность каждого торта</p>
+          </div>
+          <div class="why__item">
+            <div class="why__icon-wrap">
+              <svg
+                viewBox="0 0 64 64"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <path
+                  class="base"
+                  d="M14 52 L14 26 L50 26 L50 52 Z"
+                />
+                <path
+                  class="gold"
+                  d="M14 33 L50 33"
+                />
+                <path
+                  class="base"
+                  d="M14 40 L50 40"
+                />
+                <path
+                  class="gold"
+                  d="M14 46.5 L50 46.5"
+                />
+                <path
+                  class="base"
+                  d="M14 26 C17 22 21 29 24 25 C27 21 31 29 34 25 C37 21 41 29 44 25 C46 22 49 28 50 26"
+                />
+                <circle
+                  class="gold-fill"
+                  cx="32"
+                  cy="15"
+                  r="4.5"
+                />
+                <path
+                  class="base"
+                  d="M32 10.5 C32 8 34 6.5 36.5 6.5"
+                />
+                <circle
+                  class="gold-fill"
+                  cx="20"
+                  cy="37"
+                  r="1"
+                />
+                <circle
+                  class="gold-fill"
+                  cx="26"
+                  cy="43"
+                  r="1"
+                />
+                <circle
+                  class="gold-fill"
+                  cx="40"
+                  cy="37"
+                  r="1"
+                />
+                <circle
+                  class="gold-fill"
+                  cx="44"
+                  cy="43"
+                  r="1"
+                />
+              </svg>
+            </div>
+            <h3 class="why__item-title">Сложные начинки</h3>
+            <p class="why__item-text">Большой каталог авторских вкусов с богатыми текстурами</p>
+          </div>
+          <div class="why__item">
+            <div class="why__icon-wrap">
+              <svg
+                viewBox="0 0 64 64"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <path
+                  class="base"
+                  d="M22 6 L31 6 L31 34 L26.5 29 L22 34 Z"
+                />
+                <path
+                  class="base"
+                  d="M33 6 L42 6 L42 34 L37.5 29 L33 34 Z"
+                />
+                <circle
+                  class="gold"
+                  cx="32"
+                  cy="42"
+                  r="14"
+                />
+                <circle
+                  class="gold"
+                  cx="32"
+                  cy="42"
+                  r="10.5"
+                />
+                <text
+                  x="32"
+                  y="47.5"
+                  text-anchor="middle"
+                  font-family="Cormorant Garamond, Georgia, serif"
+                  font-size="15"
+                  font-weight="600"
+                  fill="#c9a876"
+                >6</text>
+                <path
+                  class="base"
+                  d="M24 36 L26 38"
+                  opacity=".6"
+                />
+              </svg>
+            </div>
+            <h3 class="why__item-title">6 лет опыта</h3>
+            <p class="why__item-text">Сотрудничаем с ведущими организаторами города</p>
+          </div>
+          <div class="why__item">
+            <div class="why__icon-wrap">
+              <svg
+                viewBox="0 0 64 64"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <path
+                  class="base"
+                  d="M14 56 L50 56"
+                />
+                <path
+                  class="base"
+                  d="M18 52 L46 52 L44 56 L20 56 Z"
+                />
+                <rect
+                  class="base"
+                  x="16"
+                  y="40"
+                  width="32"
+                  height="12"
+                  rx="1"
+                />
+                <path
+                  class="gold"
+                  d="M16 44 C20 42 24 46 28 44 C32 42 36 46 40 44 C44 42 48 46 48 44"
+                />
+                <rect
+                  class="base"
+                  x="21"
+                  y="30"
+                  width="22"
+                  height="10"
+                  rx="1"
+                />
+                <path
+                  class="gold"
+                  d="M21 34 C24 32 27 36 30 34 C33 32 36 36 39 34 C42 32 43 36 43 34"
+                />
+                <rect
+                  class="base"
+                  x="26"
+                  y="22"
+                  width="12"
+                  height="8"
+                  rx="1"
+                />
+                <path
+                  class="gold"
+                  d="M26 25 C28 23 30 27 32 25 C34 23 36 27 38 25"
+                />
+                <circle
+                  class="gold-fill"
+                  cx="32"
+                  cy="18"
+                  r="2"
+                />
+                <path
+                  class="gold"
+                  d="M32 16 C30 14 28 15 29 17"
+                />
+                <path
+                  class="gold"
+                  d="M32 16 C34 14 36 15 35 17"
+                />
+                <path
+                  class="gold"
+                  d="M32 16 C32 13 34 13 34 15"
+                />
+                <path
+                  class="gold"
+                  d="M32 16 C32 13 30 13 30 15"
+                />
+                <circle
+                  class="gold-fill"
+                  cx="20"
+                  cy="46"
+                  r="1"
+                />
+                <circle
+                  class="gold-fill"
+                  cx="44"
+                  cy="46"
+                  r="1"
+                />
+                <circle
+                  class="gold-fill"
+                  cx="24"
+                  cy="35"
+                  r="1"
+                />
+                <circle
+                  class="gold-fill"
+                  cx="40"
+                  cy="35"
+                  r="1"
+                />
+              </svg>
+            </div>
+            <h3 class="why__item-title">Свадебные торты</h3>
+            <p class="why__item-text">Создаем десерты для самого важного дня вашей жизни</p>
           </div>
         </div>
-      </div>
-    </section>
-
-    <section class="info" id="info">
-      <h2 class="section-title">Информация</h2>
-      <div class="info-item">
-        <button class="info__head" aria-expanded="false">
-          <span class="info__top"><span class="info__num">01</span><span class="info__icon">+</span></span>
-          <span class="info__name">Ярусные торты</span>
-        </button>
-        <div class="info__body">
-          <p>Минимальный заказ — от 4 кг.</p>
-          <ul>
-            <li>2 яруса: 4–7 кг</li><li>3 яруса: 7–12 кг</li><li>4 яруса: 12–20 кг</li>
-          </ul>
-          <p class="note">* Для каждого яруса можно выбрать разную начинку.</p>
-          <p class="note">** Возможно увеличение размеров торта за счет фальш-ярусов.</p>
+      </section>
+      <section
+        class="services"
+        id="services"
+      >
+        <h2 class="section-title">Услуги</h2>
+        <article class="services__item">
+          <p class="services__num">//01</p>
+          <h3>Свадебный торт</h3>
+          <p>Создаем торты с учётом концепции Вашего торжества и современных трендов: с определённым вкусом, сложных форм (многоярусные, итальянские, длинные и в виде сердца) и индивидуальным декором.</p>
+        </article>
+        <article class="services__item">
+          <p class="services__num">//02</p>
+          <h3>Десертная welcome-зона</h3>
+          <p>Мы предлагаем оформление приветственной зоны небольшими порционными десертами в тематике вашего торжества.</p>
+        </article>
+        <article class="services__item">
+          <p class="services__num">//03</p>
+          <h3>Дополнительные услуги</h3>
+          <p>•дегустационные наборы начинок для пар и организаторов</p>
+          <p>•доставка в сопровождении кондитеров.</p>
+        </article>
+        <figure class="services__image">
+          <img
+            src="./assets/services.webp"
+            alt="Юлия и Полина с многоярусным свадебным тортом в кондитерской"
+          >
+        </figure>
+      </section>
+      <section
+        class="portfolio"
+        id="portfolio"
+      >
+        <h2 class="section-title">Портфолио</h2>
+        <div
+          class="marquee"
+          data-dir="left"
+        >
+          <div class="marquee-track">
+            <img
+              src="./assets/portfolio/portfolio-1.webp"
+              alt="Торт из портфолио, работа 1"
+            >
+            <img
+              src="./assets/portfolio/portfolio-2.webp"
+              alt="Торт из портфолио, работа 2"
+            >
+            <img
+              src="./assets/portfolio/portfolio-3.webp"
+              alt="Торт из портфолио, работа 3"
+            >
+            <img
+              src="./assets/portfolio/portfolio-4.webp"
+              alt="Торт из портфолио, работа 4"
+            >
+            <img
+              src="./assets/portfolio/portfolio-5.webp"
+              alt="Торт из портфолио, работа 5"
+            >
+          </div>
         </div>
-      </div>
-      <div class="info-item">
-        <button class="info__head" aria-expanded="false">
-          <span class="info__top"><span class="info__num">02</span><span class="info__icon">+</span></span>
-          <span class="info__name">Как рассчитать вес</span>
-        </button>
-        <div class="info__body">
-          <p>1 гость = 180–200 гр торта.</p>
-          <p class="example">Пример: на 20 гостей понадобится 4 кг (20×200 гр.).</p>
+        <div
+          class="marquee"
+          data-dir="right"
+        >
+          <div class="marquee-track">
+            <img
+              src="./assets/portfolio/portfolio-6.webp"
+              alt="Торт из портфолио, работа 6"
+            >
+            <img
+              src="./assets/portfolio/portfolio-7.webp"
+              alt="Торт из портфолио, работа 7"
+            >
+            <img
+              src="./assets/portfolio/portfolio-8.webp"
+              alt="Торт из портфолио, работа 8"
+            >
+            <img
+              src="./assets/portfolio/portfolio-9.webp"
+              alt="Торт из портфолио, работа 9"
+            >
+            <img
+              src="./assets/portfolio/portfolio-10.webp"
+              alt="Торт из портфолио, работа 10"
+            >
+          </div>
         </div>
-      </div>
-      <div class="info-item">
-        <button class="info__head" aria-expanded="false">
-          <span class="info__top"><span class="info__num">03</span><span class="info__icon">+</span></span>
-          <span class="info__name">Стоимость</span>
-        </button>
-        <div class="info__body">
-          <ul>
-            <li>3 200 ₽ / кг</li>
-            <li>Декор (рюши, ягоды, вафельный декор, цветы и т.д.) рассчитывается индивидуально и не входит в вес торта.</li>
-          </ul>
+        <div
+          class="marquee"
+          data-dir="left"
+        >
+          <div class="marquee-track">
+            <img
+              src="./assets/portfolio/portfolio-11.webp"
+              alt="Торт из портфолио, работа 11"
+            >
+            <img
+              src="./assets/portfolio/portfolio-12.webp"
+              alt="Торт из портфолио, работа 12"
+            >
+            <img
+              src="./assets/portfolio/portfolio-13.webp"
+              alt="Торт из портфолио, работа 13"
+            >
+            <img
+              src="./assets/portfolio/portfolio-14.webp"
+              alt="Торт из портфолио, работа 14"
+            >
+            <img
+              src="./assets/portfolio/portfolio-15.webp"
+              alt="Торт из портфолио, работа 15"
+            >
+          </div>
         </div>
-      </div>
-      <div class="info-item">
-        <button class="info__head" aria-expanded="false">
-          <span class="info__top"><span class="info__num">04</span><span class="info__icon">+</span></span>
-          <span class="info__name">Условия оплаты</span>
-        </button>
-        <div class="info__body">
-          <ul>
-            <li>Предоплата за бронь даты — 3 000 ₽.</li>
-            <li>Итоговая сумма вносится в день готовности торта наличными или переводом на карту.</li>
-          </ul>
-          <p>По запросу выставим счет и предоставим чек.</p>
+        <div class="portfolio__btn">
+          <button
+            class="btn"
+            id="openCollection"
+            type="button"
+          >Коллекция работ</button>
         </div>
-      </div>
-      <div class="info-item">
-        <button class="info__head" aria-expanded="false">
-          <span class="info__top"><span class="info__num">05</span><span class="info__icon">+</span></span>
-          <span class="info__name">Как оформить заказ</span>
-        </button>
-        <div class="info__body">
-          <p>Чтобы забронировать дату, напишите нам:</p>
-          <ol>
-            <li>Дату торжества.</li><li>Количество гостей.</li>
-            <li>Локацию (адрес площадки).</li><li>Пожелания по стилю.</li>
-          </ol>
-          <p>Бронь даты подтверждается только после внесения предоплаты.</p>
+      </section>
+      <section
+        class="fillings"
+        id="fillings"
+      >
+        <h2 class="section-title">Начинки</h2>
+        <div class="filling">
+          <button
+            class="filling__head"
+            aria-expanded="false"
+          >
+            <span class="filling__top">
+              <span class="filling__num">01</span>
+              <span class="filling__icon">+</span>
+            </span>
+            <span class="filling__name">Ванильные начинки</span>
+          </button>
+          <div class="filling__body">
+            <ul>
+              <li>
+                <strong>Бесконечная клубника</strong>
+                <p>ванильный бисквит со сливочной пропиткой, клубничный конфитюр, мусс на клубничном пюре с добавлением бельгийских шариков криспи, клубничная намелака на белом шоколаде и сливках.</p>
+              </li>
+              <li>
+                <strong>Груша-кедровый орех</strong>
+                <p>воздушный ванильный бисквит, сливочный крем, томленная груша с ванилью и тонкой ноткой пряностей, сливочная карамель, кедровый орех.</p>
+              </li>
+              <li>
+                <strong>Тропики</strong>
+                <p>ванильный бисквит, тропический конфитюр с маракуйей, апельсином и манго, ганаш маракуйя и кокосовый, сливочный крем.</p>
+              </li>
+              <li>
+                <strong>Ванильный капучино</strong>
+                <p>ванильный бисквит с пропиткой кофе, воздушная взбитая карамель, хрустящие бельгийские шарики криспи, кофейно-шоколадный мусс и сливочный крем.</p>
+              </li>
+            </ul>
+          </div>
         </div>
-      </div>
-      <div class="info-item">
-        <button class="info__head" aria-expanded="false">
-          <span class="info__top"><span class="info__num">06</span><span class="info__icon">+</span></span>
-          <span class="info__name">Доставка</span>
-        </button>
-        <div class="info__body">
-          <p>Многоярусные торты мы доставляем только лично в сопровождении кондитера. По приезду торт осматривает и принимает координатор или ответственный за банкет.</p>
-          <p><strong>Тарифы:</strong></p>
-          <ul>
-            <li>Сосны — 1 500 ₽</li><li>Базаиха — 2 500 ₽</li>
-            <li>Шамони — 3 000 ₽</li><li>Кубеково / Дрокино — 3 000 ₽</li>
-            <li>Мана — 3 000 ₽</li>
-            <li>По городу и в другие районы — расчёт индивидуальный.</li>
-          </ul>
-          <p>Небольшие и 2-х ярусные торты можно отправить Яндекс.Доставкой или самовывозом, но в этом случае мы не несем ответственности за сохранность.</p>
+        <div class="filling">
+          <button
+            class="filling__head"
+            aria-expanded="false"
+          >
+            <span class="filling__top">
+              <span class="filling__num">02</span>
+              <span class="filling__icon">+</span>
+            </span>
+            <span class="filling__name">Шоколадные начинки</span>
+          </button>
+          <div class="filling__body">
+            <ul>
+              <li>
+                <strong>Вишня-шоколад</strong>
+                <p>насыщенный шоколадный бисквит, сливочный крем, прослойка крема на темном и молочном шоколаде, кусочки цельной вишни.</p>
+              </li>
+              <li>
+                <strong>Кофе-бейлис</strong>
+                <p>шоколадный бисквит брауни, кремю на ликере Бейлис, шоколадный ганаш с добавлением кофе, хрустящий слой с вафельной крошкой и фундуком.</p>
+              </li>
+              <li>
+                <strong>Шоколад-банан-карамель</strong>
+                <p>шоколадный бисквит, сливочный крем, бананы в сливочной карамели, ганаш на молочном шоколаде с бельгийскими шариками криспи.</p>
+              </li>
+              <li>
+                <strong>Сникерс</strong>
+                <p>шоколадный бисквит на французском какао, ганаш на двух видах шоколада с арахисовой пастой, сливочный крем, дробленный арахис в соленой карамели.</p>
+              </li>
+            </ul>
+          </div>
         </div>
-      </div>
-    </section>
-
-    <section class="contacts" id="contacts">
-      <h2 class="section-title">Контакты</h2>
-      <p class="contacts__studio">кондитерская студия</p>
-      <p class="contacts__address">г. Красноярск, ул. 2-я Огородная, 25</p>
-      <a class="insta-btn" href="https://instagram.com/" target="_blank" rel="noopener">Instagram*</a>
-      <div class="contact-card">
-        <p class="contact-card__name">Юлия «Ура, Торт!»</p>
-        <a class="contact-card__phone" href="tel:+79029102310">+7 (902) 910-23-10</a>
-        <div class="contact-card__messengers">
-          <a class="contact-card__link" href="https://max.ru/" target="_blank" rel="noopener">MAX</a>
-          <a class="contact-card__link" href="https://t.me/+79029102310" target="_blank" rel="noopener">Telegram</a>
-          <a class="contact-card__link" href="https://instagram.com/" target="_blank" rel="noopener">Instagram*</a>
+        <div class="filling">
+          <button
+            class="filling__head"
+            aria-expanded="false"
+          >
+            <span class="filling__top">
+              <span class="filling__num">03</span>
+              <span class="filling__icon">+</span>
+            </span>
+            <span class="filling__name">Другие начинки</span>
+          </button>
+          <div class="filling__body">
+            <ul>
+              <li>
+                <strong>Фисташка-малина</strong>
+                <p>фисташковый бисквит с добавлением натуральной пасты, фисташковый крем, малиновый мусс, малиновый конфитюр.</p>
+              </li>
+              <li>
+                <strong>Манго-малина</strong>
+                <p>воздушный манговый бисквит, малиновый мусс, сливочный крем, ганаш на белом шоколаде и пюре манго, малиновый конфитюр.</p>
+              </li>
+              <li>
+                <strong>Медовый</strong>
+                <p>карамельные коржи на меду, воздушный сливочно-сметанный крем, ягоды на выбор (брусника, малина, вишня) или без ягод.</p>
+              </li>
+              <li>
+                <strong>Морковный</strong>
+                <p>сочный морковный бисквит с грецким орехом, сливочный крем, начинка на выбор: мягкая сливочная карамель/апельсиновый курд, ванильная груша.</p>
+              </li>
+              <li>
+                <strong>Ягодный лимонад</strong>
+                <p>маковый бисквит с апельсиновой цедрой, ягодный соус (вишня/малина/клубника), апельсиновый курд.</p>
+              </li>
+            </ul>
+          </div>
         </div>
-        <button class="contact-card__toggle" aria-label="Показать мессенджеры">+</button>
-      </div>
-      <div class="contact-card">
-        <p class="contact-card__name">Полина «Cake.love.dav»</p>
-        <a class="contact-card__phone" href="tel:+79994450565">+7 (999) 445-05-65</a>
-        <div class="contact-card__messengers">
-          <a class="contact-card__link" href="https://max.ru/" target="_blank" rel="noopener">MAX</a>
-          <a class="contact-card__link" href="https://t.me/+79994450565" target="_blank" rel="noopener">Telegram</a>
-          <a class="contact-card__link" href="https://instagram.com/" target="_blank" rel="noopener">Instagram*</a>
+      </section>
+      <section
+        class="degu"
+        id="degu"
+      >
+        <h2 class="section-title">Дегустация</h2>
+        <p class="degu__intro">Чтобы вы могли быть уверенными во вкусе вашего будущего торта мы предоставляем дегустацию.</p>
+        <h3 class="degu__subtitle">Формат:</h3>
+        <p class="degu__text">Мы собираем порционные стаканчики, которые полноценно повторяют представленные начинки.</p>
+        <h3 class="degu__subtitle">Как заказать:</h3>
+        <ul class="degu__list">
+          <li>Выберите любое количество из списка наших начинок.</li>
+          <li>Стоимость одного вкуса — 400 руб., вес порции 200–220 гр.</li>
+          <li>Свяжитесь с нами, чтобы подобрать дату дегустации.</li>
+        </ul>
+        <div class="degu__gallery">
+          <figure class="degu__main">
+            <img
+              id="deguMain"
+              src="./assets/degu/degu-1.webp"
+              alt="degu-main"
+            >
+          </figure>
+          <div class="degu__thumbs">
+            <div
+              class="degu__thumb active"
+              data-src="./assets/degu/degu-1.webp"
+            >
+              <img
+                src="./assets/degu/degu-1.webp"
+                alt="gegu-1"
+              >
+            </div>
+            <div
+              class="degu__thumb"
+              data-src="./assets/degu/degu-2.webp"
+            >
+              <img
+                src="./assets/degu/degu-2.webp"
+                alt="degu-2"
+              >
+            </div>
+            <div
+              class="degu__thumb"
+              data-src="./assets/degu/degu-3.webp"
+            >
+              <img
+                src="./assets/degu/degu-3.webp"
+                alt="degu-3"
+              >
+            </div>
+          </div>
         </div>
-        <button class="contact-card__toggle" aria-label="Показать мессенджеры">+</button>
+      </section>
+      <section
+        class="info"
+        id="info"
+      >
+        <h2 class="section-title">Информация</h2>
+        <div class="info-item">
+          <button
+            class="info__head"
+            aria-expanded="false"
+          >
+            <span class="info__top">
+              <span class="info__num">01</span>
+              <span class="info__icon">+</span>
+            </span>
+            <span class="info__name">Параметры торта</span>
+          </button>
+          <div class="info__body">
+            <p>
+              Размеры длинных/овальных/итальянских тортов рассчитываются после согласования веса торта.
+            </p>
+            <p> Ярусные торты:</p>
+            <p>Минимальный заказ — от 4 кг.</p>
+            <ul>
+              <li>2 яруса: 4–7 кг</li>
+              <li>3 яруса: 7–12 кг</li>
+              <li>4 яруса: 12–20 кг</li>
+            </ul>
+            <p class="note">* Для каждого яруса можно выбрать разную начинку.</p>
+            <p class="note">** Возможно увеличение размеров торта за счет фальш-ярусов.</p>
+          </div>
+        </div>
+        <div class="info-item">
+          <button
+            class="info__head"
+            aria-expanded="false"
+          >
+            <span class="info__top">
+              <span class="info__num">02</span>
+              <span class="info__icon">+</span>
+            </span>
+            <span class="info__name">Как рассчитать вес</span>
+          </button>
+          <div class="info__body">
+            <p>1 гость = 180–200 гр торта.</p>
+            <p class="example">Пример: на 20 гостей понадобится 4 кг (20×200 гр.).</p>
+          </div>
+        </div>
+        <div class="info-item">
+          <button
+            class="info__head"
+            aria-expanded="false"
+          >
+            <span class="info__top">
+              <span class="info__num">03</span>
+              <span class="info__icon">+</span>
+            </span>
+            <span class="info__name">Стоимость</span>
+          </button>
+          <div class="info__body">
+            <ul>
+              <li>3 200 ₽ / кг</li>
+              <li>Декор (рюши, ягоды, вафельный декор, цветы и т.д.) рассчитывается индивидуально и не входит в вес торта.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="info-item">
+          <button
+            class="info__head"
+            aria-expanded="false"
+          >
+            <span class="info__top">
+              <span class="info__num">04</span>
+              <span class="info__icon">+</span>
+            </span>
+            <span class="info__name">Условия оплаты</span>
+          </button>
+          <div class="info__body">
+            <ul>
+              <li>Предоплата за бронь даты — 3 000 ₽.</li>
+              <li>Итоговая сумма вносится в день готовности торта наличными или переводом на карту.</li>
+            </ul>
+            <p>По запросу выставим счет и предоставим чек.</p>
+          </div>
+        </div>
+        <div class="info-item">
+          <button
+            class="info__head"
+            aria-expanded="false"
+          >
+            <span class="info__top">
+              <span class="info__num">05</span>
+              <span class="info__icon">+</span>
+            </span>
+            <span class="info__name">Как оформить заказ</span>
+          </button>
+          <div class="info__body">
+            <p>Чтобы забронировать дату, напишите нам:</p>
+            <ol>
+              <li>Дату торжества.</li>
+              <li>Количество гостей.</li>
+              <li>Локацию (адрес площадки).</li>
+              <li>Пожелания по стилю.</li>
+            </ol>
+            <p>Бронь даты подтверждается только после внесения предоплаты.</p>
+          </div>
+        </div>
+        <div class="info-item">
+          <button
+            class="info__head"
+            aria-expanded="false"
+          >
+            <span class="info__top">
+              <span class="info__num">06</span>
+              <span class="info__icon">+</span>
+            </span>
+            <span class="info__name">Доставка</span>
+          </button>
+          <div class="info__body">
+            <p>Многоярусные торты мы доставляем только лично в сопровождении кондитера. По приезду торт осматривает и принимает координатор или ответственный за банкет.</p>
+            <p>
+              <strong>Тарифы:</strong>
+            </p>
+            <ul>
+              <li>Сосны — 1 500 ₽</li>
+              <li>Базаиха — 2 500 ₽</li>
+              <li>Шамони — 3 000 ₽</li>
+              <li>Кубеково / Дрокино — 3 000 ₽</li>
+              <li>Мана — 3 000 ₽</li>
+              <li>По городу и в другие районы — расчёт индивидуальный.</li>
+            </ul>
+            <p>Небольшие и 2-х ярусные торты можно отправить Яндекс.Доставкой или самовывозом, но в этом случае мы не несем ответственности за сохранность.</p>
+          </div>
+        </div>
+      </section>
+      <section
+        class="contacts"
+        id="contacts"
+      >
+        <h2 class="section-title">Контакты</h2>
+        <p class="contacts__studio">кондитерская студия</p>
+        <p class="contacts__address">г. Красноярск, ул. 2-я Огородная, 25</p>
+        <a
+          class="insta-btn"
+          href="https://instagram.com/"
+          target="_blank"
+          rel="noopener"
+        >Instagram*</a>
+        <div class="contact-card">
+          <p class="contact-card__name">Юлия «Ура, Торт!»</p>
+          <a
+            class="contact-card__phone"
+            href="tel:+79029102310"
+          >+7 (902) 910-23-10</a>
+          <div class="contact-card__messengers">
+            <a
+              class="contact-card__link"
+              href="https://max.ru/"
+              target="_blank"
+              rel="noopener"
+            >MAX</a>
+            <a
+              class="contact-card__link"
+              href="https://t.me/+79029102310"
+              target="_blank"
+              rel="noopener"
+            >Telegram</a>
+            <a
+              class="contact-card__link"
+              href="https://instagram.com/"
+              target="_blank"
+              rel="noopener"
+            >Instagram*</a>
+          </div>
+          <button
+            class="contact-card__toggle"
+            aria-label="Показать мессенджеры"
+          >+</button>
+        </div>
+        <div class="contact-card">
+          <p class="contact-card__name">Полина «Cake.love.dav»</p>
+          <a
+            class="contact-card__phone"
+            href="tel:+79994450565"
+          >+7 (999) 445-05-65</a>
+          <div class="contact-card__messengers">
+            <a
+              class="contact-card__link"
+              href="https://max.ru/"
+              target="_blank"
+              rel="noopener"
+            >MAX</a>
+            <a
+              class="contact-card__link"
+              href="https://t.me/+79994450565"
+              target="_blank"
+              rel="noopener"
+            >Telegram</a>
+            <a
+              class="contact-card__link"
+              href="https://instagram.com/"
+              target="_blank"
+              rel="noopener"
+            >Instagram*</a>
+          </div>
+          <button
+            class="contact-card__toggle"
+            aria-label="Показать мессенджеры"
+          >+</button>
+        </div>
+        <div class="map-links">
+          <a
+            class="map-link"
+            href="https://2gis.ru/krasnoyarsk/search/2-%D1%8F%20%D0%9E%D0%B3%D0%BE%D1%80%D0%BE%D0%B4%D0%BD%D0%B0%D1%8F%20%D1%83%D0%BB%D0%B8%D1%86%D0%B0%2C%2025"
+            target="_blank"
+            rel="noopener"
+          >Открыть в 2GIS ↗</a>
+          <a
+            class="map-link"
+            href="https://yandex.ru/maps/?text=Красноярск,+2-я+Огородная+улица,+25"
+            target="_blank"
+            rel="noopener"
+          >Открыть в Яндекс Картах ↗</a>
+        </div>
+      </section>
+    </main>
+    <footer class="footer">
+      <p class="footer__copy">
+        © кондитерская студия
+        <br>
+        Юлии «Ура, Торт!» и Полины «Cake.love.dav»
+      </p>
+      <p class="footer__note">* — компания Meta признана экстремистской организацией, её деятельность запрещена в РФ</p>
+    </footer>
+    <div
+      class="insta-page"
+      id="instaPage"
+    >
+      <div class="insta-page__header">
+        <span class="insta-page__title">Коллекция работ</span>
+        <button
+          class="insta-page__close"
+          id="closeInsta"
+          aria-label="Закрыть"
+        >×</button>
       </div>
-
-      <div class="map-links">
-        <a class="map-link" href="https://2gis.ru/krasnoyarsk/search/2-%D1%8F%20%D0%9E%D0%B3%D0%BE%D1%80%D0%BE%D0%B4%D0%BD%D0%B0%D1%8F%20%D1%83%D0%BB%D0%B8%D1%86%D0%B0%2C%2025" target="_blank" rel="noopener">Открыть в 2GIS ↗</a>
-        <a class="map-link" href="https://yandex.ru/maps/?text=Красноярск,+2-я+Огородная+улица,+25" target="_blank" rel="noopener">Открыть в Яндекс Картах ↗</a>
+      <div
+        class="insta-page__grid"
+        id="instaGrid"
+      ></div>
+      <div class="insta-page__more-wrap">
+        <button
+          class="insta-page__more"
+          id="instaMore"
+          type="button"
+        >Показать ещё</button>
       </div>
-    </section>
-  </main>
-
-  <footer class="footer">
-    <p class="footer__copy">© кондитерская студия<br>Юлии «Ура, Торт!» и Полины «Cake.love.dav»</p>
-    <p class="footer__note">* — компания Meta признана экстремистской организацией, её деятельность запрещена в РФ</p>
-  </footer>
-
-  <div class="insta-page" id="instaPage">
-    <div class="insta-page__header">
-      <span class="insta-page__title">Коллекция работ</span>
-      <button class="insta-page__close" id="closeInsta" aria-label="Закрыть">×</button>
     </div>
-    <div class="insta-page__grid" id="instaGrid"></div>
-    <div class="insta-page__more-wrap">
-      <button class="insta-page__more" id="instaMore" type="button">Показать ещё</button>
-    </div>
-  </div>
-
-  <div class="lightbox" id="lightbox">
-    <button class="lightbox__close" id="lightboxClose" aria-label="Закрыть">×</button>
-    <div class="lightbox__counter" id="lightboxCounter"></div>
-    <div class="lightbox__image-wrap" id="lightboxWrap">
-      <img class="lightbox__image" id="lightboxImg" src="" alt="Фото из коллекции работ">
-      <div class="lightbox__loader" id="lightboxLoader" role="status" aria-label="Загрузка" aria-hidden="true">
-        <span class="lightbox__loader-spinner" aria-hidden="true"></span>
+    <div
+      class="lightbox"
+      id="lightbox"
+    >
+      <button
+        class="lightbox__close"
+        id="lightboxClose"
+        aria-label="Закрыть"
+      >×</button>
+      <div
+        class="lightbox__counter"
+        id="lightboxCounter"
+      ></div>
+      <div
+        class="lightbox__image-wrap"
+        id="lightboxWrap"
+      >
+        <img
+          class="lightbox__image"
+          id="lightboxImg"
+          src=""
+          alt="Фото из коллекции работ"
+        >
+        <div
+          class="lightbox__loader"
+          id="lightboxLoader"
+          role="status"
+          aria-label="Загрузка"
+          aria-hidden="true"
+        >
+          <span
+            class="lightbox__loader-spinner"
+            aria-hidden="true"
+          ></span>
+        </div>
+      </div>
+      <div class="lightbox__nav">
+        <button
+          class="lightbox__nav-btn"
+          id="lbPrev"
+          aria-label="Предыдущее"
+        >
+          <svg
+            viewBox="0 0 46 14"
+            fill="none"
+          >
+            <path
+              d="M45 7H1M1 7L8 1M1 7L8 13"
+              stroke="currentColor"
+              stroke-width="1.6"
+            />
+          </svg>
+        </button>
+        <button
+          class="lightbox__nav-btn"
+          id="lbNext"
+          aria-label="Следующее"
+        >
+          <svg
+            viewBox="0 0 46 14"
+            fill="none"
+          >
+            <path
+              d="M1 7H45M45 7L38 1M45 7L38 13"
+              stroke="currentColor"
+              stroke-width="1.6"
+            />
+          </svg>
+        </button>
       </div>
     </div>
-    <div class="lightbox__nav">
-      <button class="lightbox__nav-btn" id="lbPrev" aria-label="Предыдущее">
-        <svg viewBox="0 0 46 14" fill="none"><path d="M45 7H1M1 7L8 1M1 7L8 13" stroke="currentColor" stroke-width="1.6"/></svg>
-      </button>
-      <button class="lightbox__nav-btn" id="lbNext" aria-label="Следующее">
-        <svg viewBox="0 0 46 14" fill="none"><path d="M1 7H45M45 7L38 1M45 7L38 13" stroke="currentColor" stroke-width="1.6"/></svg>
-      </button>
-    </div>
-  </div>
-
-<script src="script.js" defer></script>
-</body>
+    <script
+      src="script.js"
+      defer
+    ></script>
+  </body>
 </html>

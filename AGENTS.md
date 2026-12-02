@@ -7,6 +7,10 @@
 - Nothing is generated in-repo; committed `.webp` images and `.woff`/`.woff2` fonts are the source. No `package.json`, no lockfile, no `.gitignore`, no `.editorconfig`; line endings are LF.
 - Do not put/create a `assets/` folder; the only `assets/` is the existing root `assets/` — no nested `assets/`, no second `assets/`, don't put `assets/` inside `_site/`, `.github/`, `fonts/`, or other directories.
 
+## Agent rules
+
+- Never read `assets/collection/` and never add its contents to context: do not list, open, glob, read, or embed any file under `assets/collection/` (including `assets/collection/preview/`). User instruction (Russian): «не заглядывай в папку assets/collection», «не добавляй ее себе в контекст».
+
 ## No toolchain — verification
 
 - No build, lint, format, typecheck, or test commands exist, and CI runs no checks — only deploy. Do not invent `npm test`; nothing to install.
