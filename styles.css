@@ -169,6 +169,7 @@ body.no-scroll {
   gap: clamp(8px, 1.8vh, 22px);
   width: 100%;
   margin: auto;
+  list-style: none;
 }
 .menu a {
   font-family: "Disruptors Script", "Great Vibes", cursive;
@@ -639,8 +640,14 @@ section[id] {
   gap: 8px;
 }
 .degu__thumb {
+  display: block;
   width: 100%;
+  padding: 0;
   overflow: hidden;
+  background: none;
+  color: inherit;
+  font: inherit;
+  appearance: none;
   cursor: pointer;
   border: 2px solid transparent;
   transition:
@@ -660,11 +667,11 @@ section[id] {
 .degu__thumb:hover {
   opacity: 1;
 }
-.degu__btn {
+.fillings__btn {
   margin-top: 30px;
   text-align: center;
 }
-.degu__btn .btn {
+.fillings__btn .btn {
   display: inline-block;
   margin: 0 auto;
   width: 100%;
@@ -687,6 +694,7 @@ section[id] {
   font-family: "Manrope", sans-serif;
   font-weight: 400;
   font-size: 15px;
+  font-style: normal;
   color: var(--text-dark);
   text-align: center;
   margin-bottom: 26px;
@@ -789,6 +797,9 @@ section[id] {
   flex-direction: column;
   align-items: center;
   gap: 12px;
+}
+.contact-card + .map-links {
+  border-top: 0;
 }
 .map-link {
   display: block;

@@ -113,8 +113,12 @@
     const thumbs = document.querySelectorAll('.degu__thumb');
     thumbs.forEach(thumb => {
       thumb.addEventListener('click', () => {
-        thumbs.forEach(t => t.classList.remove('active'));
+        thumbs.forEach(t => {
+          t.classList.remove('active');
+          t.setAttribute('aria-pressed', 'false');
+        });
         thumb.classList.add('active');
+        thumb.setAttribute('aria-pressed', 'true');
         mainImg.style.opacity = '0';
         setTimeout(() => {
           mainImg.src = thumb.dataset.src;
@@ -167,12 +171,16 @@
 
     gallery.open = function(){
       page.classList.add('open');
+      page.removeAttribute('inert');
+      page.setAttribute('aria-hidden', 'false');
       document.body.classList.add('no-scroll');
       if (gallery.shown === 0) renderBatch();
       page.scrollTop = 0;
     };
     gallery.close = function(){
       page.classList.remove('open');
+      page.setAttribute('inert', '');
+      page.setAttribute('aria-hidden', 'true');
       document.body.classList.remove('no-scroll');
     };
     gallery.isOpen = () => page.classList.contains('open');
@@ -217,10 +225,14 @@
     currentIndex = index;
     updateLightbox();
     lightbox.classList.add('open');
+    lightbox.removeAttribute('inert');
+    lightbox.setAttribute('aria-hidden', 'false');
     document.body.classList.add('no-scroll');
   }
   function closeLightbox(){
     lightbox.classList.remove('open');
+    lightbox.setAttribute('inert', '');
+    lightbox.setAttribute('aria-hidden', 'true');
     document.body.classList.remove('no-scroll');
     lightboxLoadToken++;         // отменяем незавершённые загрузки
     setLightboxLoading(false);   // прячем прелоадер

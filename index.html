@@ -38,6 +38,7 @@
         <button
           class="burger"
           id="burger"
+          type="button"
           aria-label="Открыть меню"
           aria-controls="menu"
           aria-expanded="false"
@@ -51,17 +52,18 @@
     <nav
       class="menu"
       id="menu"
+      aria-label="Главное меню"
     >
-      <div class="menu__inner">
-        <a href="#hero">Свадебные торты</a>
-        <a href="#why">Почему мы</a>
-        <a href="#services">Услуги</a>
-        <a href="#portfolio">Портфолио</a>
-        <a href="#fillings">Начинки</a>
-        <a href="#degu">Дегустация</a>
-        <a href="#info">Информация</a>
-        <a href="#contacts">Контакты</a>
-      </div>
+      <ul class="menu__inner">
+        <li><a href="#hero">Свадебные торты</a></li>
+        <li><a href="#why">Почему мы</a></li>
+        <li><a href="#services">Услуги</a></li>
+        <li><a href="#portfolio">Портфолио</a></li>
+        <li><a href="#fillings">Начинки</a></li>
+        <li><a href="#degu">Дегустация</a></li>
+        <li><a href="#info">Информация</a></li>
+        <li><a href="#contacts">Контакты</a></li>
+      </ul>
     </nav>
     <main>
       <section
@@ -86,8 +88,8 @@
       >
         <h2 class="section-title">Почему мы?</h2>
         <div class="why__grid">
-          <div class="why__item">
-            <div class="why__icon-wrap">
+          <article class="why__item">
+            <div class="why__icon-wrap" aria-hidden="true">
               <svg
                 viewBox="0 0 64 64"
                 xmlns="http://www.w3.org/2000/svg"
@@ -152,9 +154,9 @@
             </div>
             <h3 class="why__item-title">Натуральный состав</h3>
             <p class="why__item-text">Только качественные продукты без заменителей и консервантов</p>
-          </div>
-          <div class="why__item">
-            <div class="why__icon-wrap">
+          </article>
+          <article class="why__item">
+            <div class="why__icon-wrap" aria-hidden="true">
               <svg
                 viewBox="0 0 64 64"
                 xmlns="http://www.w3.org/2000/svg"
@@ -197,9 +199,9 @@
             </div>
             <h3 class="why__item-title">Нам доверяют</h3>
             <p class="why__item-text">К нам возвращаются и рекомендуют друзьям</p>
-          </div>
-          <div class="why__item">
-            <div class="why__icon-wrap">
+          </article>
+          <article class="why__item">
+            <div class="why__icon-wrap" aria-hidden="true">
               <svg
                 viewBox="0 0 64 64"
                 xmlns="http://www.w3.org/2000/svg"
@@ -247,9 +249,9 @@
             </div>
             <h3 class="why__item-title">Доставка от кондитера</h3>
             <p class="why__item-text">Лично гарантируем сохранность каждого торта</p>
-          </div>
-          <div class="why__item">
-            <div class="why__icon-wrap">
+          </article>
+          <article class="why__item">
+            <div class="why__icon-wrap" aria-hidden="true">
               <svg
                 viewBox="0 0 64 64"
                 xmlns="http://www.w3.org/2000/svg"
@@ -312,9 +314,9 @@
             </div>
             <h3 class="why__item-title">Сложные начинки</h3>
             <p class="why__item-text">Большой каталог авторских вкусов с богатыми текстурами</p>
-          </div>
-          <div class="why__item">
-            <div class="why__icon-wrap">
+          </article>
+          <article class="why__item">
+            <div class="why__icon-wrap" aria-hidden="true">
               <svg
                 viewBox="0 0 64 64"
                 xmlns="http://www.w3.org/2000/svg"
@@ -357,9 +359,9 @@
             </div>
             <h3 class="why__item-title">6 лет опыта</h3>
             <p class="why__item-text">Сотрудничаем с ведущими организаторами города</p>
-          </div>
-          <div class="why__item">
-            <div class="why__icon-wrap">
+          </article>
+          <article class="why__item">
+            <div class="why__icon-wrap" aria-hidden="true">
               <svg
                 viewBox="0 0 64 64"
                 xmlns="http://www.w3.org/2000/svg"
@@ -458,7 +460,7 @@
             </div>
             <h3 class="why__item-title">Свадебные торты</h3>
             <p class="why__item-text">Создаем десерты для самого важного дня вашей жизни</p>
-          </div>
+          </article>
         </div>
       </section>
       <section
@@ -588,17 +590,20 @@
         id="fillings"
       >
         <h2 class="section-title">Начинки</h2>
-        <div class="filling">
-          <button
-            class="filling__head"
-            aria-expanded="false"
-          >
-            <span class="filling__top">
-              <span class="filling__num">01</span>
-              <span class="filling__icon">+</span>
-            </span>
-            <span class="filling__name">Ванильные начинки</span>
-          </button>
+        <article class="filling">
+          <h3 class="filling__title">
+            <button
+              class="filling__head"
+              type="button"
+              aria-expanded="false"
+            >
+              <span class="filling__top">
+                <span class="filling__num">01</span>
+                <span class="filling__icon" aria-hidden="true">+</span>
+              </span>
+              <span class="filling__name">Ванильные начинки</span>
+            </button>
+          </h3>
           <div class="filling__body">
             <ul>
               <li>
@@ -619,18 +624,21 @@
               </li>
             </ul>
           </div>
-        </div>
-        <div class="filling">
-          <button
-            class="filling__head"
-            aria-expanded="false"
-          >
-            <span class="filling__top">
-              <span class="filling__num">02</span>
-              <span class="filling__icon">+</span>
-            </span>
-            <span class="filling__name">Шоколадные начинки</span>
-          </button>
+        </article>
+        <article class="filling">
+          <h3 class="filling__title">
+            <button
+              class="filling__head"
+              type="button"
+              aria-expanded="false"
+            >
+              <span class="filling__top">
+                <span class="filling__num">02</span>
+                <span class="filling__icon" aria-hidden="true">+</span>
+              </span>
+              <span class="filling__name">Шоколадные начинки</span>
+            </button>
+          </h3>
           <div class="filling__body">
             <ul>
               <li>
@@ -651,18 +659,21 @@
               </li>
             </ul>
           </div>
-        </div>
-        <div class="filling">
-          <button
-            class="filling__head"
-            aria-expanded="false"
-          >
-            <span class="filling__top">
-              <span class="filling__num">03</span>
-              <span class="filling__icon">+</span>
-            </span>
-            <span class="filling__name">Другие начинки</span>
-          </button>
+        </article>
+        <article class="filling">
+          <h3 class="filling__title">
+            <button
+              class="filling__head"
+              type="button"
+              aria-expanded="false"
+            >
+              <span class="filling__top">
+                <span class="filling__num">03</span>
+                <span class="filling__icon" aria-hidden="true">+</span>
+              </span>
+              <span class="filling__name">Другие начинки</span>
+            </button>
+          </h3>
           <div class="filling__body">
             <ul>
               <li>
@@ -687,6 +698,13 @@
               </li>
             </ul>
           </div>
+        </article>
+        <div class="fillings__btn">
+          <button
+            class="btn"
+            id="openFillings"
+            type="button"
+          >Фото начинок</button>
         </div>
       </section>
       <section
@@ -711,42 +729,48 @@
               alt="degu-main"
             >
           </figure>
-          <div class="degu__thumbs">
-            <div
+          <div
+            class="degu__thumbs"
+            role="group"
+            aria-label="Фотографии дегустации"
+          >
+            <button
               class="degu__thumb active"
+              type="button"
               data-src="./assets/degu/degu-1.webp"
+              aria-label="Показать фото дегустации 1"
+              aria-pressed="true"
             >
               <img
                 src="./assets/degu/degu-1.webp"
-                alt="gegu-1"
+                alt="degu-1"
               >
-            </div>
-            <div
+            </button>
+            <button
               class="degu__thumb"
+              type="button"
               data-src="./assets/degu/degu-2.webp"
+              aria-label="Показать фото дегустации 2"
+              aria-pressed="false"
             >
               <img
                 src="./assets/degu/degu-2.webp"
                 alt="degu-2"
               >
-            </div>
-            <div
+            </button>
+            <button
               class="degu__thumb"
+              type="button"
               data-src="./assets/degu/degu-3.webp"
+              aria-label="Показать фото дегустации 3"
+              aria-pressed="false"
             >
               <img
                 src="./assets/degu/degu-3.webp"
                 alt="degu-3"
               >
-            </div>
+            </button>
           </div>
-        </div>
-        <div class="degu__btn">
-          <button
-            class="btn"
-            id="openFillings"
-            type="button"
-          >Фото начинок</button>
         </div>
       </section>
       <section
@@ -754,17 +778,20 @@
         id="info"
       >
         <h2 class="section-title">Информация</h2>
-        <div class="info-item">
-          <button
-            class="info__head"
-            aria-expanded="false"
-          >
-            <span class="info__top">
-              <span class="info__num">01</span>
-              <span class="info__icon">+</span>
-            </span>
-            <span class="info__name">Параметры торта</span>
-          </button>
+        <article class="info-item">
+          <h3 class="info__title">
+            <button
+              class="info__head"
+              type="button"
+              aria-expanded="false"
+            >
+              <span class="info__top">
+                <span class="info__num">01</span>
+                <span class="info__icon" aria-hidden="true">+</span>
+              </span>
+              <span class="info__name">Параметры торта</span>
+            </button>
+          </h3>
           <div class="info__body">
             <p>
               Размеры длинных/овальных/итальянских тортов рассчитываются после согласования веса торта.
@@ -779,52 +806,61 @@
             <p class="note">* Для каждого яруса можно выбрать разную начинку.</p>
             <p class="note">** Возможно увеличение размеров торта за счет фальш-ярусов.</p>
           </div>
-        </div>
-        <div class="info-item">
-          <button
-            class="info__head"
-            aria-expanded="false"
-          >
-            <span class="info__top">
-              <span class="info__num">02</span>
-              <span class="info__icon">+</span>
-            </span>
-            <span class="info__name">Как рассчитать вес</span>
-          </button>
+        </article>
+        <article class="info-item">
+          <h3 class="info__title">
+            <button
+              class="info__head"
+              type="button"
+              aria-expanded="false"
+            >
+              <span class="info__top">
+                <span class="info__num">02</span>
+                <span class="info__icon" aria-hidden="true">+</span>
+              </span>
+              <span class="info__name">Как рассчитать вес</span>
+            </button>
+          </h3>
           <div class="info__body">
             <p>1 гость = 180–200 гр торта.</p>
             <p class="example">Пример: на 20 гостей понадобится 4 кг (20×200 гр.).</p>
           </div>
-        </div>
-        <div class="info-item">
-          <button
-            class="info__head"
-            aria-expanded="false"
-          >
-            <span class="info__top">
-              <span class="info__num">03</span>
-              <span class="info__icon">+</span>
-            </span>
-            <span class="info__name">Стоимость</span>
-          </button>
+        </article>
+        <article class="info-item">
+          <h3 class="info__title">
+            <button
+              class="info__head"
+              type="button"
+              aria-expanded="false"
+            >
+              <span class="info__top">
+                <span class="info__num">03</span>
+                <span class="info__icon" aria-hidden="true">+</span>
+              </span>
+              <span class="info__name">Стоимость</span>
+            </button>
+          </h3>
           <div class="info__body">
             <ul>
               <li>3 200 ₽ / кг</li>
               <li>Декор (рюши, ягоды, вафельный декор, цветы и т.д.) рассчитывается индивидуально и не входит в вес торта.</li>
             </ul>
           </div>
-        </div>
-        <div class="info-item">
-          <button
-            class="info__head"
-            aria-expanded="false"
-          >
-            <span class="info__top">
-              <span class="info__num">04</span>
-              <span class="info__icon">+</span>
-            </span>
-            <span class="info__name">Условия оплаты</span>
-          </button>
+        </article>
+        <article class="info-item">
+          <h3 class="info__title">
+            <button
+              class="info__head"
+              type="button"
+              aria-expanded="false"
+            >
+              <span class="info__top">
+                <span class="info__num">04</span>
+                <span class="info__icon" aria-hidden="true">+</span>
+              </span>
+              <span class="info__name">Условия оплаты</span>
+            </button>
+          </h3>
           <div class="info__body">
             <ul>
               <li>Предоплата за бронь даты — 3 000 ₽.</li>
@@ -832,18 +868,21 @@
             </ul>
             <p>По запросу выставим счет и предоставим чек.</p>
           </div>
-        </div>
-        <div class="info-item">
-          <button
-            class="info__head"
-            aria-expanded="false"
-          >
-            <span class="info__top">
-              <span class="info__num">05</span>
-              <span class="info__icon">+</span>
-            </span>
-            <span class="info__name">Как оформить заказ</span>
-          </button>
+        </article>
+        <article class="info-item">
+          <h3 class="info__title">
+            <button
+              class="info__head"
+              type="button"
+              aria-expanded="false"
+            >
+              <span class="info__top">
+                <span class="info__num">05</span>
+                <span class="info__icon" aria-hidden="true">+</span>
+              </span>
+              <span class="info__name">Как оформить заказ</span>
+            </button>
+          </h3>
           <div class="info__body">
             <p>Чтобы забронировать дату, напишите нам:</p>
             <ol>
@@ -854,18 +893,21 @@
             </ol>
             <p>Бронь даты подтверждается только после внесения предоплаты.</p>
           </div>
-        </div>
-        <div class="info-item">
-          <button
-            class="info__head"
-            aria-expanded="false"
-          >
-            <span class="info__top">
-              <span class="info__num">06</span>
-              <span class="info__icon">+</span>
-            </span>
-            <span class="info__name">Доставка</span>
-          </button>
+        </article>
+        <article class="info-item">
+          <h3 class="info__title">
+            <button
+              class="info__head"
+              type="button"
+              aria-expanded="false"
+            >
+              <span class="info__top">
+                <span class="info__num">06</span>
+                <span class="info__icon" aria-hidden="true">+</span>
+              </span>
+              <span class="info__name">Доставка</span>
+            </button>
+          </h3>
           <div class="info__body">
             <p>Многоярусные торты мы доставляем только лично в сопровождении кондитера. По приезду торт осматривает и принимает координатор или ответственный за банкет.</p>
             <p>
@@ -881,7 +923,7 @@
             </ul>
             <p>Небольшие и 2-х ярусные торты можно отправить Яндекс.Доставкой или самовывозом, но в этом случае мы не несем ответственности за сохранность.</p>
           </div>
-        </div>
+        </article>
       </section>
       <section
         class="contacts"
@@ -889,15 +931,15 @@
       >
         <h2 class="section-title">Контакты</h2>
         <p class="contacts__studio">кондитерская студия</p>
-        <p class="contacts__address">г. Красноярск, ул. 2-я Огородная, 25</p>
+        <address class="contacts__address">г. Красноярск, ул. 2-я Огородная, 25</address>
         <a
           class="insta-btn"
           href="https://www.instagram.com/2cake_krsk"
           target="_blank"
           rel="noopener"
         >Instagram*</a>
-        <div class="contact-card">
-          <p class="contact-card__name">Юлия «Ура, Торт!»</p>
+        <article class="contact-card">
+          <h3 class="contact-card__name">Юлия «Ура, Торт!»</h3>
           <a
             class="contact-card__phone"
             href="tel:+79029102310"
@@ -905,7 +947,7 @@
           <div class="contact-card__messengers">
             <a
               class="contact-card__link"
-              href="https://max.ru/"
+              href="https://max.ru/u/f9LHodD0cOIukm5g3DP7T9goLVJ_yUO3B8APDI86gU07kgdoMfuYtuiOJDo"
               target="_blank"
               rel="noopener"
             >MAX</a>
@@ -924,11 +966,12 @@
           </div>
           <button
             class="contact-card__toggle"
+            type="button"
             aria-label="Показать мессенджеры"
           >+</button>
-        </div>
-        <div class="contact-card">
-          <p class="contact-card__name">Полина «Cake.love.dav»</p>
+        </article>
+        <article class="contact-card">
+          <h3 class="contact-card__name">Полина «Cake.love.dav»</h3>
           <a
             class="contact-card__phone"
             href="tel:+79994450565"
@@ -936,7 +979,7 @@
           <div class="contact-card__messengers">
             <a
               class="contact-card__link"
-              href="https://max.ru/"
+              href="https://max.ru/u/f9LHodD0cOKuhHBUAaUazAsr_HYqNdM92bSqRyJok_BHQTFHnA-D59TUwOs"
               target="_blank"
               rel="noopener"
             >MAX</a>
@@ -955,9 +998,10 @@
           </div>
           <button
             class="contact-card__toggle"
+            type="button"
             aria-label="Показать мессенджеры"
           >+</button>
-        </div>
+        </article>
         <div class="map-links">
           <a
             class="map-link"
@@ -985,12 +1029,21 @@
     <div
       class="insta-page"
       id="instaPage"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="instaPageTitle"
+      aria-hidden="true"
+      inert
     >
       <div class="insta-page__header">
-        <span class="insta-page__title">Коллекция работ</span>
+        <h2
+          class="insta-page__title"
+          id="instaPageTitle"
+        >Коллекция работ</h2>
         <button
           class="insta-page__close"
           id="closeInsta"
+          type="button"
           aria-label="Закрыть"
         >×</button>
       </div>
@@ -1009,12 +1062,21 @@
     <div
       class="insta-page"
       id="fillingsPage"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="fillingsPageTitle"
+      aria-hidden="true"
+      inert
     >
       <div class="insta-page__header">
-        <span class="insta-page__title">Фото начинок</span>
+        <h2
+          class="insta-page__title"
+          id="fillingsPageTitle"
+        >Фото начинок</h2>
         <button
           class="insta-page__close"
           id="closeFillings"
+          type="button"
           aria-label="Закрыть"
         >×</button>
       </div>
@@ -1033,16 +1095,23 @@
     <div
       class="lightbox"
       id="lightbox"
+      role="dialog"
+      aria-modal="true"
+      aria-label="Просмотр фотографии"
+      aria-hidden="true"
+      inert
     >
       <button
         class="lightbox__close"
         id="lightboxClose"
+        type="button"
         aria-label="Закрыть"
       >×</button>
-      <div
+      <p
         class="lightbox__counter"
         id="lightboxCounter"
-      ></div>
+        aria-live="polite"
+      ></p>
       <div
         class="lightbox__image-wrap"
         id="lightboxWrap"
@@ -1070,11 +1139,13 @@
         <button
           class="lightbox__nav-btn"
           id="lbPrev"
+          type="button"
           aria-label="Предыдущее"
         >
           <svg
             viewBox="0 0 46 14"
             fill="none"
+            aria-hidden="true"
           >
             <path
               d="M45 7H1M1 7L8 1M1 7L8 13"
@@ -1086,11 +1157,13 @@
         <button
           class="lightbox__nav-btn"
           id="lbNext"
+          type="button"
           aria-label="Следующее"
         >
           <svg
             viewBox="0 0 46 14"
             fill="none"
+            aria-hidden="true"
           >
             <path
               d="M1 7H45M45 7L38 1M45 7L38 13"
