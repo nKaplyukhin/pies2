@@ -55,6 +55,13 @@ body {
 body.no-scroll {
   overflow: hidden;
 }
+/* без серой вспышки при касании на телефоне */
+a,
+button,
+.contact-card,
+.insta-page__item {
+  -webkit-tap-highlight-color: transparent;
+}
 
 /* Индикатор прочитанной части страницы: тонкая градиентная полоска сверху */
 .scroll-progress {
@@ -253,9 +260,6 @@ body.no-scroll {
   text-align: center;
   transition: opacity 0.2s;
 }
-.menu a:hover {
-  opacity: 0.7;
-}
 
 section[id] {
   scroll-margin-top: var(--header-h);
@@ -315,9 +319,6 @@ section[id] {
   padding: 18px 10px;
   text-align: center;
   transition: background 0.25s;
-}
-.btn:hover {
-  background: var(--accent-hover);
 }
 .hero .btn {
   width: 100%;
@@ -678,7 +679,11 @@ section[id] {
   padding: 40px 22px 46px;
 }
 .info__body {
-  padding: 20px 0 0;
+  padding: 0;
+}
+/* отступ сверху даёт первый абзац: у закрытого блока высота остаётся 0 */
+.info__body > :first-child {
+  margin-top: 20px;
 }
 .info__body p {
   font-family: "Manrope", sans-serif;
@@ -851,9 +856,6 @@ section[id] {
   display: block;
   aspect-ratio: 1/1;
 }
-.degu__thumb:hover {
-  opacity: 1;
-}
 .fillings__btn {
   margin-top: 28px;
   text-align: center;
@@ -890,6 +892,7 @@ section[id] {
 .insta-btn {
   display: block;
   width: 280px;
+  max-width: 100%;
   margin: 0 auto 28px;
   padding: 16px 20px;
   border: 1px solid var(--accent);
@@ -903,10 +906,6 @@ section[id] {
   transition:
     background 0.25s,
     color 0.25s;
-}
-.insta-btn:hover {
-  background: var(--accent);
-  color: var(--bg);
 }
 .contact-card {
   border-top: 1px solid var(--line-dark);
@@ -929,6 +928,7 @@ section[id] {
 .contact-card__link {
   display: block;
   width: 280px;
+  max-width: 100%;
   margin: 0 auto 12px;
   padding: 16px 20px;
   border: 1px solid var(--accent);
@@ -942,11 +942,6 @@ section[id] {
   transition:
     background 0.25s,
     color 0.25s;
-}
-.contact-card__phone:hover,
-.contact-card__link:hover {
-  background: var(--accent);
-  color: var(--bg);
 }
 .contact-card__link:last-child {
   margin-bottom: 0;
@@ -992,6 +987,7 @@ section[id] {
 .map-link {
   display: block;
   width: 280px;
+  max-width: 100%;
   margin: 0;
   padding: 16px 20px;
   border: 1px solid var(--accent);
@@ -1005,10 +1001,6 @@ section[id] {
   transition:
     background 0.25s,
     color 0.25s;
-}
-.map-link:hover {
-  background: var(--accent);
-  color: var(--bg);
 }
 
 .footer {
@@ -1075,11 +1067,13 @@ section[id] {
   color: var(--accent);
   font-size: 32px;
   line-height: 1;
-  padding: 4px 8px;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   transition: transform 0.25s;
-}
-.insta-page__close:hover {
-  transform: rotate(90deg);
 }
 
 .insta-page__grid {
@@ -1104,9 +1098,6 @@ section[id] {
   display: block;
   transition: transform 0.4s ease;
 }
-.insta-page__item:hover img {
-  transform: scale(1.05);
-}
 
 .insta-page__more-wrap {
   text-align: center;
@@ -1126,9 +1117,6 @@ section[id] {
   text-transform: uppercase;
   cursor: pointer;
   transition: background 0.25s;
-}
-.insta-page__more:hover {
-  background: var(--accent-hover);
 }
 .insta-page__more.hidden {
   display: none;
@@ -1174,9 +1162,6 @@ section[id] {
   z-index: 10;
   transform-origin: center;
   transition: transform 0.25s;
-}
-.lightbox__close:hover {
-  transform: rotate(90deg);
 }
 
 .lightbox__image-wrap {
@@ -1236,6 +1221,9 @@ section[id] {
   .menu__inner li { opacity: 1; transform: none; transition: none; }
   .filling__icon,
   .info__icon { transition: none; }
+  .filling__body,
+  .info__body,
+  .contact-card__messengers { transition: none; }
   .why__icon-wrap,
   .why__icon-wrap svg,
   .why__icon-wrap svg .base,
@@ -1270,15 +1258,51 @@ section[id] {
   cursor: pointer;
   color: var(--accent);
   padding: 8px;
+  min-width: 44px;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   transition: transform 0.2s;
-}
-.lightbox__nav-btn:hover {
-  transform: scale(1.15);
 }
 .lightbox__nav-btn svg {
   width: 36px;
   height: 11px;
   display: block;
+}
+
+/* Эффекты наведения только там, где есть настоящая мышь:
+   на телефоне «залипший» :hover после тапа не нужен */
+@media (hover: hover) {
+  .menu a:hover {
+    opacity: 0.7;
+  }
+  .btn:hover {
+    background: var(--accent-hover);
+  }
+  .degu__thumb:hover {
+    opacity: 1;
+  }
+  .insta-btn:hover,
+  .contact-card__phone:hover,
+  .contact-card__link:hover,
+  .map-link:hover {
+    background: var(--accent);
+    color: var(--bg);
+  }
+  .insta-page__close:hover,
+  .lightbox__close:hover {
+    transform: rotate(90deg);
+  }
+  .insta-page__item:hover img {
+    transform: scale(1.05);
+  }
+  .insta-page__more:hover {
+    background: var(--accent-hover);
+  }
+  .lightbox__nav-btn:hover {
+    transform: scale(1.15);
+  }
 }
 
 @media (min-width: 900px) {

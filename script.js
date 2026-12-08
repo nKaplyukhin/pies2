@@ -24,8 +24,11 @@
     burger.classList.toggle('open', isOpen);
     burger.setAttribute('aria-expanded', String(isOpen));
     burger.setAttribute('aria-label', isOpen ? 'Закрыть меню' : 'Открыть меню');
-    document.body.classList.toggle('no-scroll', isOpen);
+    menu.setAttribute('aria-hidden', String(!isOpen));
+    if (isOpen) menu.removeAttribute('inert');
+    else menu.setAttribute('inert', '');
     if (isOpen) menu.scrollTop = 0;
+    syncBodyLock();
   }
   burger.addEventListener('click', () => setMenuOpen(!menu.classList.contains('open')));
   menu.querySelectorAll('a').forEach(link =>
@@ -98,14 +101,52 @@
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(layoutAll);
   })();
 
+  // Аккордеоны: открытый блок после анимации получает max-height: none,
+  // чтобы длинный текст не обрезался при повороте телефона или смене ширины окна.
+  function expandPanel(panel, isStillOpen){
+    if (panel._expandEnd){
+      panel.removeEventListener('transitionend', panel._expandEnd);
+      panel._expandEnd = null;
+    }
+    panel.style.maxHeight = panel.scrollHeight + 'px';
+
+    const finish = () => {
+      if (panel._expandEnd === onEnd) panel._expandEnd = null;
+      if (isStillOpen()) panel.style.maxHeight = 'none';
+    };
+    if (getComputedStyle(panel).transitionDuration === '0s'){
+      finish();
+      return;
+    }
+    function onEnd(event){
+      if (event.propertyName !== 'max-height') return;
+      panel.removeEventListener('transitionend', onEnd);
+      finish();
+    }
+    panel._expandEnd = onEnd;
+    panel.addEventListener('transitionend', onEnd);
+  }
+
+  function collapsePanel(panel){
+    if (panel.style.maxHeight === 'none'){
+      // из max-height: none переход не запустится — сначала фиксируем высоту
+      panel.style.maxHeight = panel.scrollHeight + 'px';
+      void panel.offsetHeight;
+    }
+    panel.style.maxHeight = '0';
+  }
+
   document.querySelectorAll('.filling__head, .info__head').forEach(head => {
     head.addEventListener('click', () => {
       const item = head.closest('.filling, .info-item');
       const icon = head.querySelector('.filling__icon, .info__icon');
       const body = item.querySelector('.filling__body, .info__body');
-      const isOpen = item.classList.toggle('open');
-      head.setAttribute('aria-expanded', isOpen);
-      body.style.maxHeight = isOpen ? body.scrollHeight + 'px' : '0';
+      const isOpen = !item.classList.contains('open');
+
+      item.classList.toggle('open', isOpen);
+      head.setAttribute('aria-expanded', String(isOpen));
+      if (isOpen) expandPanel(body, () => item.classList.contains('open'));
+      else collapsePanel(body);
 
       clearTimeout(icon._minusTimer);
       cancelAnimationFrame(icon._minusRaf);
@@ -153,9 +194,15 @@
 
   document.querySelectorAll('.contact-card').forEach(card => {
     const toggle = card.querySelector('.contact-card__toggle');
+    const messengers = card.querySelector('.contact-card__messengers');
     card.addEventListener('click', (e) => {
       if (e.target.closest('a')) return; // не перехватываем клики по телефону и мессенджерам
-      const isOpen = card.classList.toggle('open');
+      const isOpen = !card.classList.contains('open');
+      card.classList.toggle('open', isOpen);
+      if (messengers){
+        if (isOpen) expandPanel(messengers, () => card.classList.contains('open'));
+        else collapsePanel(messengers);
+      }
       if (toggle){
         toggle.setAttribute('aria-expanded', String(isOpen));
         toggle.setAttribute('aria-label', isOpen ? 'Скрыть мессенджеры' : 'Показать мессенджеры');
@@ -166,6 +213,7 @@
   (function(){
     const mainImg = document.getElementById('deguMain');
     const thumbs = document.querySelectorAll('.degu__thumb');
+    let swapTimer = null;
     thumbs.forEach(thumb => {
       thumb.addEventListener('click', () => {
         thumbs.forEach(t => {
@@ -175,7 +223,8 @@
         thumb.classList.add('active');
         thumb.setAttribute('aria-pressed', 'true');
         mainImg.style.opacity = '0';
-        setTimeout(() => {
+        clearTimeout(swapTimer); // при быстрых нажатиях показываем только последнее фото
+        swapTimer = setTimeout(() => {
           mainImg.src = thumb.dataset.src;
           mainImg.style.opacity = '1';
         }, 300);
@@ -315,7 +364,7 @@
       page.classList.add('open');
       page.removeAttribute('inert');
       page.setAttribute('aria-hidden', 'false');
-      document.body.classList.add('no-scroll');
+      syncBodyLock();
       if (gallery.shown === 0) renderBatch();
       page.scrollTop = 0;
     };
@@ -323,7 +372,7 @@
       page.classList.remove('open');
       page.setAttribute('inert', '');
       page.setAttribute('aria-hidden', 'true');
-      document.body.classList.remove('no-scroll');
+      syncBodyLock();
     };
     gallery.isOpen = () => page.classList.contains('open');
 
@@ -362,6 +411,16 @@
   let currentList = [];
   let lightboxLoadToken = 0; // защита от гонок при быстрой смене фото
 
+  // Меню, галереи и лайтбокс могут быть открыты одновременно
+  // (лайтбокс поверх галереи), поэтому снимаем блокировку прокрутки,
+  // только когда закрыто всё.
+  function syncBodyLock(){
+    const anyOpen = menu.classList.contains('open') ||
+      lightbox.classList.contains('open') ||
+      galleries.some(gallery => gallery.isOpen());
+    document.body.classList.toggle('no-scroll', anyOpen);
+  }
+
   function openLightbox(list, index){
     currentList = list;
     currentIndex = index;
@@ -369,13 +428,13 @@
     lightbox.classList.add('open');
     lightbox.removeAttribute('inert');
     lightbox.setAttribute('aria-hidden', 'false');
-    document.body.classList.add('no-scroll');
+    syncBodyLock();
   }
   function closeLightbox(){
     lightbox.classList.remove('open');
     lightbox.setAttribute('inert', '');
     lightbox.setAttribute('aria-hidden', 'true');
-    document.body.classList.remove('no-scroll');
+    syncBodyLock();
     lightboxLoadToken++;         // отменяем незавершённые загрузки
     setLightboxLoading(false);   // прячем прелоадер
   }
