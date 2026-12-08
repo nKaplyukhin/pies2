@@ -525,6 +525,28 @@ section[id] {
   line-height: 1.6;
   color: var(--text-dark);
 }
+/* Список в «Дополнительных услугах»: звёздочки вместо точек */
+.services__list {
+  list-style: none;
+}
+.services__list li {
+  position: relative;
+  padding-left: 22px;
+  font-family: "Manrope", sans-serif;
+  font-weight: 400;
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--text-dark);
+}
+.services__list li::before {
+  content: "✦";
+  position: absolute;
+  left: 0;
+  top: 0;
+  color: var(--icon-gold);
+  font-size: 14px;
+  line-height: 1.6;
+}
 .services__image {
   margin-top: 30px;
   width: 100%;
