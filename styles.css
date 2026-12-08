@@ -557,6 +557,12 @@ section[id] {
   font-family: "Manrope", sans-serif;
   font-size: 16px;
   color: var(--accent);
+  transition: color 0.3s ease;
+}
+/* при раскрытии описания номер становится золотым */
+.filling.open .filling__num,
+.info-item.open .info__num {
+  color: var(--icon-gold);
 }
 .filling__icon,
 .info__icon {
