@@ -352,6 +352,7 @@ section[id] {
   flex-direction: column;
   align-items: center;
   text-align: center;
+  -webkit-tap-highlight-color: transparent;
 }
 .why__icon-wrap {
   width: 110px;
@@ -368,19 +369,10 @@ section[id] {
     background 0.35s ease,
     box-shadow 0.35s ease;
 }
-.why__item:hover .why__icon-wrap {
-  transform: translateY(-8px) scale(1.09) rotate(-3deg);
-  background: #f7eddd;
-  border-color: rgba(201, 168, 118, 0.6);
-  box-shadow: 0 16px 30px rgba(106, 76, 66, 0.16);
-}
 .why__icon-wrap svg {
   width: 52px;
   height: 52px;
   transition: transform 0.45s cubic-bezier(0.22, 0.61, 0.36, 1);
-}
-.why__item:hover .why__icon-wrap svg {
-  transform: scale(1.12) rotate(4deg);
 }
 .why__icon-wrap svg .base {
   stroke: var(--icon-stroke);
@@ -403,13 +395,52 @@ section[id] {
   stroke: none;
   transition: fill 0.35s ease;
 }
-.why__item:hover .why__icon-wrap svg .base {
+/* «Оживление» иконки: на компьютере — при наведении */
+@media (hover: hover) {
+  .why__item:hover .why__icon-wrap {
+    transform: translateY(-8px) scale(1.09) rotate(-3deg);
+    background: #f7eddd;
+    border-color: rgba(201, 168, 118, 0.6);
+    box-shadow: 0 16px 30px rgba(106, 76, 66, 0.16);
+  }
+  .why__item:hover .why__icon-wrap svg {
+    transform: scale(1.12) rotate(4deg);
+  }
+  .why__item:hover .why__icon-wrap svg .base {
+    stroke: var(--accent);
+  }
+  .why__item:hover .why__icon-wrap svg .gold {
+    stroke: #d9b877;
+  }
+  .why__item:hover .why__icon-wrap svg .gold-fill {
+    fill: #d9b877;
+  }
+  .why__item:hover .why__item-title {
+    color: var(--accent);
+  }
+}
+/* На телефоне те же эффекты включаются нажатием (.is-active из script.js) */
+.why__item:active .why__icon-wrap,
+.why__item.is-active .why__icon-wrap {
+  transform: translateY(-8px) scale(1.09) rotate(-3deg);
+  background: #f7eddd;
+  border-color: rgba(201, 168, 118, 0.6);
+  box-shadow: 0 16px 30px rgba(106, 76, 66, 0.16);
+}
+.why__item:active .why__icon-wrap svg,
+.why__item.is-active .why__icon-wrap svg {
+  transform: scale(1.12) rotate(4deg);
+}
+.why__item:active .why__icon-wrap svg .base,
+.why__item.is-active .why__icon-wrap svg .base {
   stroke: var(--accent);
 }
-.why__item:hover .why__icon-wrap svg .gold {
+.why__item:active .why__icon-wrap svg .gold,
+.why__item.is-active .why__icon-wrap svg .gold {
   stroke: #d9b877;
 }
-.why__item:hover .why__icon-wrap svg .gold-fill {
+.why__item:active .why__icon-wrap svg .gold-fill,
+.why__item.is-active .why__icon-wrap svg .gold-fill {
   fill: #d9b877;
 }
 .why__item-title {
@@ -422,7 +453,8 @@ section[id] {
   margin-bottom: 12px;
   transition: color 0.35s ease;
 }
-.why__item:hover .why__item-title {
+.why__item:active .why__item-title,
+.why__item.is-active .why__item-title {
   color: var(--accent);
 }
 .why__item-text {
@@ -441,10 +473,8 @@ section[id] {
 }
 .services__item {
   margin-bottom: 26px;
+  -webkit-tap-highlight-color: transparent;
   transition: transform 0.4s cubic-bezier(0.22, 0.61, 0.36, 1);
-}
-.services__item:hover {
-  transform: translateX(10px);
 }
 .services__num {
   font-family: "Manrope", sans-serif;
@@ -454,9 +484,6 @@ section[id] {
   margin-bottom: 8px;
   transition: color 0.35s ease;
 }
-.services__item:hover .services__num {
-  color: var(--icon-gold);
-}
 .services__item h3 {
   font-family: "Manrope", sans-serif;
   font-weight: 700;
@@ -465,7 +492,29 @@ section[id] {
   margin-bottom: 8px;
   transition: color 0.35s ease;
 }
-.services__item:hover h3 {
+/* Сдвиг и подсветка: на компьютере — при наведении */
+@media (hover: hover) {
+  .services__item:hover {
+    transform: translateX(10px);
+  }
+  .services__item:hover .services__num {
+    color: var(--icon-gold);
+  }
+  .services__item:hover h3 {
+    color: var(--accent);
+  }
+}
+/* На телефоне те же эффекты включаются нажатием (.is-active из script.js) */
+.services__item:active,
+.services__item.is-active {
+  transform: translateX(10px);
+}
+.services__item:active .services__num,
+.services__item.is-active .services__num {
+  color: var(--icon-gold);
+}
+.services__item:active h3,
+.services__item.is-active h3 {
   color: var(--accent);
 }
 .services__item p {
@@ -1187,6 +1236,15 @@ section[id] {
   .menu__inner li { opacity: 1; transform: none; transition: none; }
   .filling__icon,
   .info__icon { transition: none; }
+  .why__icon-wrap,
+  .why__icon-wrap svg,
+  .why__icon-wrap svg .base,
+  .why__icon-wrap svg .gold,
+  .why__icon-wrap svg .gold-fill,
+  .why__item-title,
+  .services__item,
+  .services__num,
+  .services__item h3 { transition: none; }
 }
 
 .lightbox__counter {

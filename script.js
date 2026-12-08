@@ -224,6 +224,42 @@
     update();
   })();
 
+  // Телефоны: анимации «Почему мы» и «Услуги» включаются нажатием
+  // (на тач-экранах :hover не работает, поэтому подсвечиваем классом)
+  (function(){
+    const TARGETS = '.why__item, .services__item';
+    const ACTIVE = '.why__item.is-active, .services__item.is-active';
+    const usePointer = 'PointerEvent' in window;
+
+    function isTouch(){
+      return window.matchMedia('(hover: none)').matches;
+    }
+
+    function clearAll(except){
+      document.querySelectorAll(ACTIVE).forEach(el => {
+        if (el !== except) el.classList.remove('is-active');
+      });
+    }
+
+    function handle(target){
+      const item = target && target.closest ? target.closest(TARGETS) : null;
+      if (!item){
+        clearAll(null);
+        return;
+      }
+      const activate = !item.classList.contains('is-active');
+      clearAll(item);
+      item.classList.toggle('is-active', activate);
+    }
+
+    // pointerup срабатывает и на неинтерактивных элементах (важно для iOS)
+    document.addEventListener(usePointer ? 'pointerup' : 'click', (event) => {
+      if (!isTouch()) return;
+      if (usePointer && event.pointerType === 'mouse') return;
+      handle(event.target);
+    });
+  })();
+
   // Плавное появление секций снизу при прокрутке
   (function(){
     const sections = [...document.querySelectorAll('main section[id]')];
