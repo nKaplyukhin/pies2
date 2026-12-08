@@ -35,7 +35,8 @@
   (function(){
     // Портфолио: все ряды бегут с одной скоростью.
     const GAP = 8;      // должно совпадать с margin-right у .marquee-track img
-    const SPEED = 27;   // px/сек, одинаковая для всех рядов; направление на скорость не влияет
+    const SPEED = 24;   // px/сек, одинаковая для всех рядов; направление на скорость не влияет
+    const DEFAULT_COUNT = 3;
     const rows = [...document.querySelectorAll('.marquee')];
 
     const items = rows.map(row => {
@@ -51,8 +52,15 @@
       };
     });
 
+    function visibleCount(row){
+      // количество карточек в ряду задаётся в CSS через --marquee-count (адаптив)
+      const count = parseInt(getComputedStyle(row).getPropertyValue('--marquee-count'), 10);
+      return count > 0 ? count : DEFAULT_COUNT;
+    }
+
     function layout(item){
-      const card = (item.row.clientWidth - 3 * GAP) / 3;
+      const count = visibleCount(item.row);
+      const card = (item.row.clientWidth - count * GAP) / count;
       item.track.querySelectorAll('img').forEach(i => i.style.width = card + 'px');
       item.half = item.track.scrollWidth / 2;
       wrap(item);
@@ -97,14 +105,61 @@
       const body = item.querySelector('.filling__body, .info__body');
       const isOpen = item.classList.toggle('open');
       head.setAttribute('aria-expanded', isOpen);
-      icon.textContent = isOpen ? '−' : '+';
       body.style.maxHeight = isOpen ? body.scrollHeight + 'px' : '0';
+
+      clearTimeout(icon._minusTimer);
+      cancelAnimationFrame(icon._minusRaf);
+      icon.removeEventListener('transitionend', icon._minusOnEnd);
+
+      if (!isOpen){
+        icon.textContent = '+';
+        return;
+      }
+
+      // «−» ставим, как только «+» первый раз докрутится до 180°
+      const showMinus = () => {
+        clearTimeout(icon._minusTimer);
+        cancelAnimationFrame(icon._minusRaf);
+        icon.removeEventListener('transitionend', icon._minusOnEnd);
+        if (item.classList.contains('open')) icon.textContent = '−';
+      };
+      if (getComputedStyle(icon).transitionDuration === '0s'){
+        showMinus();
+        return;
+      }
+      const spin = () => {
+        if (!item.classList.contains('open')) return;
+        const value = getComputedStyle(icon).transform;
+        if (value && value !== 'none'){
+          const m = new DOMMatrixReadOnly(value);
+          let deg = Math.atan2(m.b, m.a) * 180 / Math.PI;
+          if (deg < -90) deg += 360; // не раскручиваем угол обратно в минус
+          if (deg >= 180){
+            showMinus();
+            return;
+          }
+        }
+        icon._minusRaf = requestAnimationFrame(spin);
+      };
+      icon._minusRaf = requestAnimationFrame(spin);
+      // страховки, если rAF/transitionend не сработают
+      icon._minusOnEnd = (e) => {
+        if (e.propertyName === 'transform') showMinus();
+      };
+      icon.addEventListener('transitionend', icon._minusOnEnd);
+      icon._minusTimer = setTimeout(showMinus, 700);
     });
   });
 
-  document.querySelectorAll('.contact-card__toggle').forEach(btn => {
-    btn.addEventListener('click', () => {
-      btn.closest('.contact-card').classList.toggle('open');
+  document.querySelectorAll('.contact-card').forEach(card => {
+    const toggle = card.querySelector('.contact-card__toggle');
+    card.addEventListener('click', (e) => {
+      if (e.target.closest('a')) return; // не перехватываем клики по телефону и мессенджерам
+      const isOpen = card.classList.toggle('open');
+      if (toggle){
+        toggle.setAttribute('aria-expanded', String(isOpen));
+        toggle.setAttribute('aria-label', isOpen ? 'Скрыть мессенджеры' : 'Показать мессенджеры');
+      }
     });
   });
 
@@ -144,15 +199,66 @@
     });
   })();
 
+  // Прогресс прочтения страницы: тонкая полоска сверху
+  (function(){
+    const bar = document.getElementById('scrollProgressBar');
+    if (!bar) return;
+    let rafId = null;
+
+    function update(){
+      rafId = null;
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      const raw = max > 0 ? window.scrollY / max : 0;
+      const progress = Math.min(1, Math.max(0, raw));
+      bar.style.transform = 'scaleX(' + progress + ')';
+    }
+
+    function schedule(){
+      if (rafId === null) rafId = requestAnimationFrame(update);
+    }
+
+    window.addEventListener('scroll', schedule, { passive: true });
+    window.addEventListener('resize', schedule);
+    window.addEventListener('load', update);
+    if (document.fonts) document.fonts.ready.then(update);
+    update();
+  })();
+
+  // Плавное появление секций снизу при прокрутке
+  (function(){
+    const sections = [...document.querySelectorAll('main section[id]')];
+    if (!sections.length) return;
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduceMotion || !('IntersectionObserver' in window)) return;
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add('reveal-in');
+        observer.unobserve(entry.target);
+      });
+    }, { rootMargin: '0px 0px -8% 0px' });
+
+    const triggerLine = window.innerHeight * 0.92;
+    sections.forEach(section => {
+      // уже видимые при загрузке секции не прячем, чтобы не было мигания
+      if (section.getBoundingClientRect().top < triggerLine){
+        section.classList.add('reveal-in');
+      } else {
+        section.classList.add('reveal');
+        observer.observe(section);
+      }
+    });
+  })();
+
   // Галереи-оверлеи (коллекция работ и фото начинок): одинаковое поведение, разные наборы фото
   const galleries = [];
 
-  function createGallery({ page, grid, openBtn, closeBtn, moreBtn, photos: list }){
-    const BATCH = 9;
+  function createGallery({ page, grid, openBtn, closeBtn, moreBtn, photos: list, batch = 9 }){
     const gallery = { page, photos: list, shown: 0 };
 
     function renderBatch(){
-      const end = Math.min(gallery.shown + BATCH, list.length);
+      const end = Math.min(gallery.shown + batch, list.length);
       for (let i = gallery.shown; i < end; i++){
         const item = document.createElement('div');
         item.className = 'insta-page__item';
@@ -163,10 +269,10 @@
         img.loading = 'lazy';
         item.appendChild(img);
         grid.appendChild(item);
-        item.addEventListener('click', () => openLightbox(list.slice(0, gallery.shown), i));
+        item.addEventListener('click', () => openLightbox(list, i));
       }
       gallery.shown = end;
-      moreBtn.classList.toggle('hidden', gallery.shown >= list.length);
+      if (moreBtn) moreBtn.classList.toggle('hidden', gallery.shown >= list.length);
     }
 
     gallery.open = function(){
@@ -187,7 +293,7 @@
 
     openBtn.addEventListener('click', gallery.open);
     closeBtn.addEventListener('click', gallery.close);
-    moreBtn.addEventListener('click', renderBatch);
+    if (moreBtn) moreBtn.addEventListener('click', renderBatch);
 
     galleries.push(gallery);
     return gallery;
@@ -207,8 +313,8 @@
     grid: document.getElementById('fillingsGrid'),
     openBtn: document.getElementById('openFillings'),
     closeBtn: document.getElementById('closeFillings'),
-    moreBtn: document.getElementById('fillingsMore'),
-    photos: fillingPhotos
+    photos: fillingPhotos,
+    batch: TOTAL_FILLING_PHOTOS
   });
 
   const lightbox = document.getElementById('lightbox');
