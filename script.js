@@ -3,7 +3,7 @@
     return {
       thumb: `./assets/collection/preview/preview-${i + 1}.webp`,
       full:  `./assets/collection/${i + 1}.webp`,
-      alt:   `коллекция-${i + 1}`
+      alt:   `Свадебный торт — фото ${i + 1} из коллекции работ, Красноярск`
     };
   });
 
@@ -13,7 +13,7 @@
     return {
       thumb: `./assets/degu/collection/preview/pre-fillings-${i + 1}.webp`,
       full:  `./assets/degu/collection/fillings-${i + 1}.webp`,
-      alt:   `начинка-${i + 1}`
+      alt:   `Начинка для свадебного торта — фото ${i + 1}`
     };
   });
 
